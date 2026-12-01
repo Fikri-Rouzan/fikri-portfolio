@@ -333,4 +333,35 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Fikri-Rouzan/edupulse-analytics",
     liveUrl: "https://edupulse-analytics.streamlit.app",
   },
+  {
+    id: 24,
+    title: "Shirakami Fubuki Bot",
+    description:
+      "An AI-powered Discord bot that brings the personality and lore of Hololive's Shirakami Fubuki to life with localized conversations, contextual memory, and interactive slash commands.",
+    category: "AI",
+    year: "2026",
+    image: "/assets/projects/ai/shirakami-fubuki-bot.png",
+    techStack: [
+      "TypeScript",
+      "Hono",
+      "discord.js",
+      "Prisma",
+      "PostgreSQL",
+      "Google Gemini",
+    ],
+    githubUrl: "https://github.com/Fikri-Rouzan/shirakami-fubuki",
+    liveUrl: "https://shirakami-fubuki.is-a.bot",
+  },
+  {
+    id: 25,
+    title: "IBTVTHIOW Reader",
+    description:
+      "An unofficial, fan-made web reader for 'I Became The Villain The Hero Is Obsessed With' featuring customizable themes, typography controls, and EPUB/PDF downloads.",
+    category: "Web",
+    year: "2026",
+    image: "/assets/projects/web/ibtvthiow-reader.png",
+    techStack: ["Python", "TypeScript", "Svelte", "Tailwind CSS", "giscus"],
+    githubUrl: "https://github.com/Fikri-Rouzan/ibtvthiow-reader",
+    liveUrl: "https://ibtvthiow.pages.dev",
+  },
 ];
