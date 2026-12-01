@@ -322,7 +322,7 @@ export const PROJECTS: Project[] = [
       "A machine learning and data analytics project developed to predict student dropout risk and academic success using socio-demographic factors and early-semester performance metrics.",
     category: "Data Science",
     year: "2026",
-    image: "/assets/projects/ai/edupulse-analytics.png",
+    image: "/assets/projects/data-science/edupulse-analytics.png",
     techStack: [
       "Python",
       "Jupyter Notebook",

@@ -97,7 +97,7 @@ export function ProjectsContent() {
           value={searchQuery}
           onChange={handleSearchChange}
           placeholder="Search projects by name…"
-          className="w-full pl-11 pr-4 py-3 rounded-base border-2 border-border bg-secondary-background text-foreground font-sans text-base sm:text-sm placeholder:text-foreground/40 focus-visible:shadow-shadow"
+          className="w-full pl-11 pr-4 py-3 rounded-base border-2 border-border bg-secondary-background text-foreground font-sans text-base sm:text-sm placeholder:text-foreground/40 focus-visible:shadow-shadow focus:outline-none"
         />
       </div>
 

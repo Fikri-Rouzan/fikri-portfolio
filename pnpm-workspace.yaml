@@ -1,7 +1,9 @@
 allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@hookform/resolvers@7.0.8'
-  - '@thesvg/react@4.0.14'
+  - "@hookform/resolvers@7.0.8"
+  - "@thesvg/react@4.0.14"
   - lucide-react@1.77.0
