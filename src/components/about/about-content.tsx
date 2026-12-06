@@ -1,14 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
-import { ABOUT_BIO, ABOUT_STATS, ABOUT_ACTIONS } from "@/data/about";
+import { Link } from "@/i18n/navigation";
+import { ABOUT_STATS, ABOUT_ACTIONS } from "@/data/about";
 import { MilestonesSection } from "@/components/about/milestones-section";
 import { TechStackSection } from "@/components/about/tech-stack-section";
 import { UserRound, ArrowUpRight } from "lucide-react";
 import { FaEnvelope, FaMapPin } from "react-icons/fa6";
 
+const MotionLink = motion.create(Link);
+
 export function AboutContent() {
+  const t = useTranslations("about");
+  const bio = t.raw("bio") as string[];
   return (
     <motion.section
       initial={{ opacity: 0, y: 16 }}
@@ -23,14 +29,13 @@ export function AboutContent() {
             className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white"
             aria-hidden="true"
           />
-          ABOUT ME
+          {t("eyebrow")}
         </div>
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-heading tracking-tight mb-2 sm:mb-3 text-balance">
-          Muhammad Fikri Rouzan Ash Shidik
+          {t("name")}
         </h1>
         <p className="font-mono text-sm lg:text-base text-foreground/80 max-w-xl text-pretty">
-          An overview of my background, technical expertise, and journey in the
-          tech space.
+          {t("subtitle")}
         </p>
       </div>
 
@@ -41,7 +46,7 @@ export function AboutContent() {
           <div className="relative w-full flex-1 min-h-96 md:min-h-110 rounded-base border-2 border-border bg-secondary-background overflow-hidden shadow-shadow">
             <Image
               src="/assets/about/profile.png"
-              alt="Muhammad Fikri Rouzan Ash Shidik"
+              alt={t("imageAlt")}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 33vw"
@@ -71,7 +76,7 @@ export function AboutContent() {
                 aria-hidden="true"
               />
               <span className="truncate font-bold text-foreground/80">
-                South Tangerang, Indonesia
+                {t("locationValue")}
               </span>
             </div>
           </div>
@@ -80,7 +85,7 @@ export function AboutContent() {
         <div className="md:col-span-8 flex flex-col justify-between gap-5">
           {/* Description card */}
           <div className="p-5 sm:p-6 lg:p-8 rounded-base border-2 border-border bg-secondary-background text-foreground shadow-shadow flex flex-col justify-center gap-4 flex-1">
-            {ABOUT_BIO.map((paragraph, index) => (
+            {bio.map((paragraph, index) => (
               <p
                 key={index}
                 className="font-sans text-sm sm:text-base text-foreground/85 leading-relaxed text-pretty"
@@ -98,7 +103,7 @@ export function AboutContent() {
                 className="p-4 sm:p-5 rounded-base border-2 border-border bg-secondary-background text-foreground shadow-shadow flex flex-col justify-between gap-1"
               >
                 <span className="font-mono text-xs text-foreground/70 uppercase tracking-wider">
-                  {stat.label}
+                  {stat.value === "2023" ? t("started") : t("gpa")}
                 </span>
                 <span className="font-heading font-bold text-lg sm:text-2xl text-main tabular-nums">
                   {stat.value}
@@ -113,7 +118,7 @@ export function AboutContent() {
               const Icon = action.icon;
 
               return (
-                <motion.a
+                <MotionLink
                   key={action.label}
                   href={action.href}
                   target={action.isExternal ? "_blank" : undefined}
@@ -133,14 +138,16 @@ export function AboutContent() {
                       aria-hidden="true"
                     />
                     <span className="font-mono text-xs sm:text-sm font-bold">
-                      {action.label}
+                      {action.href.startsWith("/preview")
+                        ? t("viewCv")
+                        : action.label}
                     </span>
                   </div>
                   <ArrowUpRight
                     className="w-4 h-4 shrink-0"
                     aria-hidden="true"
                   />
-                </motion.a>
+                </MotionLink>
               );
             })}
           </div>

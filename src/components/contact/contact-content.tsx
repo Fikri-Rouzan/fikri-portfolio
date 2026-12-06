@@ -1,11 +1,16 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
-import { ContactForm } from "@/components/contact/contact-form";
 import { CONTACTS } from "@/data/contact";
+import { ContactForm } from "@/components/contact/contact-form";
 import { Mail, ExternalLink } from "lucide-react";
 
 export function ContactContent() {
+  const t = useTranslations("contact");
+  const tCommon = useTranslations("common");
+  const tAbout = useTranslations("about");
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 16 }}
@@ -23,14 +28,13 @@ export function ContactContent() {
             className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white"
             aria-hidden="true"
           />
-          GET IN TOUCH
+          {t("eyebrow")}
         </div>
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-heading tracking-tight mb-2 sm:mb-3 text-balance">
-          Let&apos;s Build Something Together.
+          {t("title")}
         </h1>
         <p className="font-mono text-sm lg:text-base text-foreground/80 max-w-xl text-pretty">
-          Have a project in mind or want to collaborate? Send a message or reach
-          out through my socials.
+          {t("description")}
         </p>
       </div>
 
@@ -44,6 +48,13 @@ export function ContactContent() {
         <div className="lg:col-span-5 order-2 flex flex-col gap-3 sm:gap-4">
           {CONTACTS.map((item) => {
             const Icon = item.icon;
+            const isLocation = item.label === "Location";
+            const label = isLocation
+              ? tAbout("location")
+              : item.label === "Email"
+                ? tCommon("social.email")
+                : item.label;
+            const value = isLocation ? tAbout("locationValue") : item.value;
 
             // If the contact item has a href, render it as a link
             if (item.href) {
@@ -71,13 +82,13 @@ export function ContactContent() {
                     </div>
                     <div className="flex min-w-0 flex-col">
                       <span className="font-mono text-[11px] sm:text-xs uppercase text-foreground/70 group-hover:text-white/80">
-                        {item.label}
+                        {label}
                       </span>
                       <span
                         translate="no"
                         className="font-mono text-xs sm:text-sm font-bold truncate"
                       >
-                        {item.value}
+                        {value}
                       </span>
                     </div>
                   </div>
@@ -104,10 +115,10 @@ export function ContactContent() {
                 </div>
                 <div className="flex min-w-0 flex-col">
                   <span className="font-mono text-[11px] sm:text-xs uppercase text-foreground/70">
-                    {item.label}
+                    {label}
                   </span>
                   <span className="font-mono text-xs sm:text-sm font-bold">
-                    {item.value}
+                    {value}
                   </span>
                 </div>
               </div>

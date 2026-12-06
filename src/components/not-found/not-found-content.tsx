@@ -1,10 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
+import { Link } from "@/i18n/navigation";
 import { FileQuestion, Home } from "lucide-react";
 
 export function NotFoundContent() {
+  const t = useTranslations("notFound");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -18,11 +21,10 @@ export function NotFoundContent() {
       </div>
 
       <h1 className="font-heading text-2xl sm:text-4xl font-bold text-foreground mb-2 sm:mb-3 text-balance">
-        404 &ndash; Page Not Found
+        {t("title")}
       </h1>
       <p className="font-mono text-sm lg:text-base text-foreground/80 max-w-md mb-6 sm:mb-8 leading-relaxed text-pretty">
-        This page doesn&apos;t exist or has been moved. Head back to the home
-        page to keep exploring.
+        {t("description")}
       </p>
 
       <motion.div
@@ -38,7 +40,7 @@ export function NotFoundContent() {
           className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-base border-2 border-border bg-main text-white font-mono text-xs sm:text-sm font-bold shadow-shadow hover:shadow-shadow-lg cursor-pointer"
         >
           <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-          <span>Back to Home</span>
+          <span>{t("backHome")}</span>
         </Link>
       </motion.div>
     </motion.div>

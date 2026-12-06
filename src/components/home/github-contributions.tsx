@@ -2,9 +2,12 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 
 export function GithubContributions() {
   const username = "Fikri-Rouzan";
+  const locale = useLocale();
+  const t = useTranslations("home");
   const [totalContributions, setTotalContributions] = React.useState<
     number | null
   >(null);
@@ -38,7 +41,7 @@ export function GithubContributions() {
           <div className="w-full border-t-2 border-border" />
         </div>
         <h2 className="relative px-4 bg-background font-mono text-xs sm:text-sm font-bold text-foreground/80 tracking-wider uppercase">
-          GitHub Contributions
+          {t("githubContributions")}
         </h2>
       </div>
 
@@ -47,7 +50,7 @@ export function GithubContributions() {
         {/* Card header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-border pb-4">
           <span className="font-mono text-xs sm:text-sm font-bold text-foreground/70">
-            Activity Graph
+            {t("activityGraph")}
           </span>
           <a
             href={`https://github.com/${username}`}
@@ -64,7 +67,7 @@ export function GithubContributions() {
         <div className="w-full overflow-x-auto pt-2 pb-1 scrollbar-none">
           <Image
             src={`https://ghchart.rshah.org/1e66f5/${username}`}
-            alt={`${username}'s GitHub Contributions`}
+            alt={t("githubAlt", { name: username })}
             width={663}
             height={104}
             unoptimized
@@ -78,9 +81,9 @@ export function GithubContributions() {
           {totalContributions !== null && (
             <div>
               <span className="font-bold text-foreground tabular-nums">
-                {new Intl.NumberFormat().format(totalContributions)}
+                {new Intl.NumberFormat(locale).format(totalContributions)}
               </span>{" "}
-              contributions in the last year
+              {t("contributionsLastYear")}
             </div>
           )}
         </div>

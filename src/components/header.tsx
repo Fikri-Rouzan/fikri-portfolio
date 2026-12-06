@@ -1,7 +1,11 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { LanguageSwitcher } from "./language/language-switcher";
 import { ThemeToggle } from "./theme/theme-toggle";
 
 export function Header() {
+  const t = useTranslations("common");
+
   return (
     <header className="sticky top-0 z-50 w-full border-b-2 border-border bg-secondary-background/90 backdrop-blur-md">
       <div className="w-full px-4 sm:px-8 md:px-12 h-14 sm:h-16 flex md:grid md:grid-cols-3 items-center justify-between">
@@ -10,7 +14,7 @@ export function Header() {
           <Link
             href="/"
             translate="no"
-            aria-label="MFRAS, Home"
+            aria-label={`${t("nav.home")}: MFRAS`}
             className="font-heading font-bold text-lg sm:text-xl tracking-tight text-foreground hover:opacity-80 transition-opacity"
           >
             MFRAS
@@ -23,7 +27,7 @@ export function Header() {
             <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span className="uppercase">Open to Work</span>
+          <span className="uppercase">{t("openToWork")}</span>
         </div>
 
         {/* Theme toggle */}
@@ -34,8 +38,9 @@ export function Header() {
               className="h-1.5 w-1.5 rounded-full bg-emerald-500"
               aria-hidden="true"
             />
-            <span className="uppercase">Open to Work</span>
+            <span className="uppercase">{t("openToWork")}</span>
           </div>
+          <LanguageSwitcher />
           <ThemeToggle />
         </div>
       </div>

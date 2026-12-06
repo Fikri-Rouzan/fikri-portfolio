@@ -1,8 +1,22 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { TECH_CATEGORIES } from "@/data/about";
 
+const categoryKeys: Record<string, string> = {
+  Frontend: "frontend",
+  Backend: "backend",
+  Mobile: "mobile",
+  "Data Science & AI": "data",
+  Database: "database",
+  "DevOps & Tools": "tools",
+  "Cloud & Hosting": "cloud",
+  "Methodology & Workflow": "workflow",
+};
+
 export function TechStackSection() {
+  const t = useTranslations("about");
+
   return (
     <div className="flex flex-col gap-6">
       <div className="relative flex items-center justify-center my-2">
@@ -10,7 +24,7 @@ export function TechStackSection() {
           <div className="w-full border-t-2 border-border" />
         </div>
         <h2 className="relative px-4 bg-background font-mono text-xs sm:text-sm font-bold text-foreground/80 tracking-wider uppercase">
-          Tech Stack
+          {t("techStack")}
         </h2>
       </div>
 
@@ -31,7 +45,7 @@ export function TechStackSection() {
                     aria-hidden="true"
                   />
                 )}
-                <span>{cat.category}</span>
+                <span>{t(`techCategories.${categoryKeys[cat.category]}`)}</span>
               </h3>
 
               {/* Tech stack pills */}

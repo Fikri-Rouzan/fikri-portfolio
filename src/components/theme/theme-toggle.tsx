@@ -1,11 +1,13 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useTheme } from "@wrksz/themes/client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
   const { setTheme } = useTheme();
+  const t = useTranslations("common.theme");
 
   const handleToggle = () => {
     const isDark = document.documentElement.classList.contains("dark");
@@ -17,7 +19,7 @@ export function ThemeToggle() {
       <motion.button
         type="button"
         onClick={handleToggle}
-        aria-label="Toggle Theme"
+        aria-label={t("toggle")}
         whileHover={{
           x: -2,
           y: -3,
@@ -35,8 +37,8 @@ export function ThemeToggle() {
         aria-hidden="true"
         className="hidden sm:block absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-neutral-900 text-white text-[11px] font-mono rounded border border-border opacity-0 pointer-events-none group-hover:opacity-100 group-has-focus-visible:opacity-100 transition-opacity z-10 shadow-shadow-sm whitespace-nowrap"
       >
-        <span className="block dark:hidden">Dark Mode</span>
-        <span className="hidden dark:block">Light Mode</span>
+        <span className="block dark:hidden">{t("dark")}</span>
+        <span className="hidden dark:block">{t("light")}</span>
       </span>
     </div>
   );

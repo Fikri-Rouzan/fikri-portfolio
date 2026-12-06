@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
+import { Link } from "@/i18n/navigation";
+import { formatDate, formatMonthYear } from "@/i18n/formatting";
 import {
   EDUCATION_DATA,
   CERTIFICATION_DATA,
@@ -30,6 +32,7 @@ const TABS: { id: MilestoneTab; label: string; icon: typeof Award }[] = [
 
 // Collapses text to 4 lines and shows a toggle only when the text overflows
 function ExpandableText({ text }: { text: string }) {
+  const t = useTranslations("about");
   const ref = React.useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = React.useState(false);
   const [isClamped, setIsClamped] = React.useState(false);
@@ -63,7 +66,7 @@ function ExpandableText({ text }: { text: string }) {
           aria-expanded={expanded}
           className="font-mono text-xs sm:text-sm font-bold text-main hover:underline cursor-pointer"
         >
-          {expanded ? "Show Less" : "Show More"}
+          {expanded ? t("showLess") : t("showMore")}
         </button>
       )}
     </div>
@@ -75,6 +78,9 @@ const TAB_CLASS =
 
 export function MilestonesSection() {
   const [activeTab, setActiveTab] = React.useState<MilestoneTab>("education");
+  const locale = useLocale();
+  const t = useTranslations("about");
+  const tExperience = useTranslations("experience");
 
   const sortedCertifications = React.useMemo(() => {
     return [...CERTIFICATION_DATA].sort((a, b) => b.id - a.id);
@@ -91,7 +97,7 @@ export function MilestonesSection() {
           <div className="w-full border-t-2 border-border" />
         </div>
         <h2 className="relative px-4 bg-background font-mono text-xs sm:text-sm font-bold text-foreground/80 tracking-wider uppercase">
-          Milestones & Achievements
+          {t("milestonesTitle")}
         </h2>
       </div>
 
@@ -99,7 +105,7 @@ export function MilestonesSection() {
       <div className="w-full overflow-x-auto scrollbar-none pb-2 -mb-2">
         <div
           role="group"
-          aria-label="Milestone categories"
+          aria-label={t("milestoneGroup")}
           className="flex items-center gap-3 min-w-max"
         >
           {TABS.map((tab) => {
@@ -120,7 +126,15 @@ export function MilestonesSection() {
                 }`}
               >
                 <TabIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{tab.label}</span>
+                <span>
+                  {t(
+                    tab.id === "certification"
+                      ? "tabs.certifications"
+                      : tab.id === "publication"
+                        ? "tabs.publications"
+                        : "tabs.education",
+                  )}
+                </span>
               </motion.button>
             );
           })}
@@ -146,14 +160,17 @@ export function MilestonesSection() {
                 {/* Univ Name & Period */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                   <h3 className="min-w-0 font-heading font-bold text-base sm:text-xl text-foreground text-balance">
-                    {edu.university}
+                    {t("educationUniversity")}
                   </h3>
                   <div className="flex items-center gap-1.5 font-mono text-xs sm:text-sm text-foreground/75 shrink-0">
                     <Calendar
                       className="w-3.5 h-3.5 text-main shrink-0"
                       aria-hidden="true"
                     />
-                    <span>{edu.period}</span>
+                    <span>
+                      {formatMonthYear(edu.period.split(" - ")[0], locale)} –{" "}
+                      {tExperience("present")}
+                    </span>
                   </div>
                 </div>
 
@@ -164,16 +181,16 @@ export function MilestonesSection() {
                       className="w-4 h-4 shrink-0"
                       aria-hidden="true"
                     />
-                    <span>{edu.major}</span>
+                    <span>{t("educationMajor")}</span>
                   </div>
                   <div className="w-fit px-2.5 py-0.5 rounded-base border-2 border-border bg-background font-mono text-xs font-bold shadow-shadow-sm tabular-nums">
-                    GPA: {edu.gpa}
+                    {t("gpa")}: {edu.gpa}
                   </div>
                 </div>
 
                 {/* Description */}
                 <p className="font-sans text-sm sm:text-base text-foreground/85 leading-relaxed pt-2 border-t border-border/40 text-pretty">
-                  {edu.description}
+                  {t("educationDescription")}
                 </p>
               </div>
             ))}
@@ -212,7 +229,18 @@ export function MilestonesSection() {
                     className="w-3.5 h-3.5 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>{cert.issueDate}</span>
+                  <span>
+                    {t("issuedExpires", {
+                      issued: formatMonthYear(
+                        cert.issueDate.split(" · ")[0].replace("Issued ", ""),
+                        locale,
+                      ),
+                      expires: formatMonthYear(
+                        cert.issueDate.split(" · ")[1].replace("Expires ", ""),
+                        locale,
+                      ),
+                    })}
+                  </span>
                 </div>
 
                 {/* Skills pills */}
@@ -240,7 +268,7 @@ export function MilestonesSection() {
                     className="w-fit px-3 py-1.5 rounded-base border-2 border-border bg-main text-white font-mono text-xs sm:text-sm shadow-shadow-sm hover:shadow-shadow flex items-center gap-1.5 cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>View Certificate</span>
+                    <span>{t("viewCertificate")}</span>
                   </MotionLink>
                 </div>
               </div>
@@ -280,11 +308,15 @@ export function MilestonesSection() {
                     className="w-3.5 h-3.5 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>Added {pub.dateAdded}</span>
+                  <span>
+                    {t("publicationAdded", {
+                      date: formatDate(pub.dateAdded, locale),
+                    })}
+                  </span>
                 </div>
 
                 {/* Abstract */}
-                <ExpandableText text={pub.abstract} />
+                <ExpandableText text={t("publicationAbstract")} />
 
                 {/* Skills pills */}
                 <ul className="flex flex-wrap gap-1.5 pt-2 border-t border-border/40">
@@ -313,7 +345,7 @@ export function MilestonesSection() {
                     className="w-fit px-3 py-1.5 rounded-base border-2 border-border bg-main text-white font-mono text-xs sm:text-sm shadow-shadow-sm hover:shadow-shadow flex items-center gap-1.5 cursor-pointer"
                   >
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>View Publication</span>
+                    <span>{t("viewPublication")}</span>
                   </MotionLink>
                   <span
                     translate="no"

@@ -1,7 +1,7 @@
 import { ElementType } from "react";
+import { LinkedinMono } from "@/components/icons/linkedin-mono";
 import { FaEnvelope } from "react-icons/fa6";
 import { Github, GoogleScholar } from "@thesvg/react";
-import { LinkedinMono } from "@/components/icons/linkedin-mono";
 
 export interface SocialContact {
   name: string;

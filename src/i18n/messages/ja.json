@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "name": "ムハンマド・フィクリ・ロウザン・アッシュ・シディク",
+    "description": "データサイエンス、機械学習、フルスタックWebアプリケーション、技術的な実績を紹介するムハンマド・フィクリ・ロウザン・アッシュ・シディクのポートフォリオです。",
+    "title": "ムハンマド・フィクリ・ロウザン・アッシュ・シディク",
+    "homeDescription": "技術プロジェクト、ソフトウェア開発のスキル、職務上の実績を紹介するポートフォリオです。",
+    "aboutTitle": "プロフィール",
+    "aboutDescription": "ソフトウェア開発とデータサイエンスにおける経歴、技術スキル、これまでの歩みをご紹介します。",
+    "experienceTitle": "職務経験",
+    "experienceDescription": "職務経験、主な実績、キャリアの歩みを時系列で紹介します。",
+    "projectsTitle": "プロジェクト",
+    "projectsDescription": "技術プロジェクト、フルスタックWebアプリケーション、機械学習の取り組み、実用的なソフトウェアを紹介します。",
+    "contactTitle": "お問い合わせ",
+    "contactDescription": "プロジェクトのご相談、コラボレーション、技術職の機会についてお気軽にご連絡ください。",
+    "notFoundTitle": "404 - ページが見つかりません",
+    "notFoundDescription": "お探しのページまたはドキュメントは存在しないか、移動しました。",
+    "previewPrefix": "ドキュメントのプレビュー",
+    "previewDescription": "{title}のドキュメントプレビュー",
+    "keywords": [
+      "ムハンマド・フィクリ・ロウザン・アッシュ・シディク",
+      "フィクリ・ロウザン",
+      "Data Scientist",
+      "Full-Stack Web Developer",
+      "情報工学",
+      "ジャカルタ・シャリフ・ヒダヤトゥッラー国立イスラム大学",
+      "ポートフォリオ"
+    ]
+  },
+  "common": {
+    "skipToContent": "メインコンテンツへ移動",
+    "openToWork": "仕事のご相談を受付中",
+    "nav": {
+      "home": "ホーム",
+      "about": "プロフィール",
+      "experience": "職務経験",
+      "projects": "プロジェクト",
+      "contact": "お問い合わせ",
+      "label": "メインナビゲーション"
+    },
+    "theme": {
+      "toggle": "テーマを切り替え",
+      "dark": "ダークモード",
+      "light": "ライトモード"
+    },
+    "language": {
+      "select": "言語を選択",
+      "english": "英語",
+      "indonesian": "インドネシア語",
+      "japanese": "日本語"
+    },
+    "social": {
+      "email": "メール",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "scholar": "Google Scholar"
+    }
+  },
+  "home": {
+    "greeting": "こんにちは、ムハンマド・フィクリ・ロウザン・アッシュ・シディクです。",
+    "description": "ジャカルタのシャリフ・ヒダヤトゥッラー国立イスラム大学で情報工学を専攻する最終学年の学生です。データサイエンスとフルスタックWeb開発の実務経験があり、Python、SQL、React、Laravelを扱っています。実用的で拡張性の高いデータ駆動型アプリケーションの開発に取り組んでいます。",
+    "viewProjects": "プロジェクトを見る",
+    "viewCv": "履歴書を見る",
+    "techStack": "技術スタック",
+    "githubContributions": "GitHubのコントリビューション",
+    "activityGraph": "活動グラフ",
+    "contributionsLastYear": "過去1年間のコントリビューション",
+    "githubAlt": "{name}のGitHubコントリビューション"
+  },
+  "about": {
+    "eyebrow": "プロフィール",
+    "name": "ムハンマド・フィクリ・ロウザン・アッシュ・シディク",
+    "subtitle": "これまでの経歴、技術分野の専門性、テクノロジー分野での歩みをご紹介します。",
+    "bio": [
+      "ジャカルタのシャリフ・ヒダヤトゥッラー国立イスラム大学で情報工学を専攻する最終学年の学生です。データサイエンスとフルスタックWeb開発の実務経験があり、Python、SQL、React、Laravelを扱っています。実用的で拡張性の高いデータ駆動型アプリケーションの開発に取り組んでいます。",
+      "学業や実践的なプロジェクトを通じて、モダンなフロントエンドフレームワーク、バックエンドAPIアーキテクチャ、機械学習パイプラインの知識を深めてきました。新しい技術にも継続的に取り組み、読みやすく保守しやすいコードを大切にしています。"
+    ],
+    "imageAlt": "ムハンマド・フィクリ・ロウザン・アッシュ・シディク",
+    "email": "メール",
+    "location": "所在地",
+    "locationValue": "インドネシア・南タンゲラン",
+    "started": "開始年",
+    "gpa": "GPA",
+    "viewCv": "履歴書を見る",
+    "milestonesTitle": "主な実績",
+    "milestoneGroup": "実績のカテゴリー",
+    "tabs": {
+      "education": "学歴",
+      "certifications": "認定資格",
+      "publications": "論文・出版物"
+    },
+    "showMore": "続きを読む",
+    "showLess": "折りたたむ",
+    "issuedExpires": "発行：{issued} · 有効期限：{expires}",
+    "publicationAdded": "登録日：{date}",
+    "viewCertificate": "認定証を見る",
+    "viewPublication": "論文を見る",
+    "educationPeriod": "2023年9月 – 現在",
+    "educationUniversity": "ジャカルタ・シャリフ・ヒダヤトゥッラー国立イスラム大学",
+    "educationMajor": "情報工学",
+    "educationDescription": "GPA 3.77 / 4.00の情報工学専攻最終学年。研究、専門的な技術研修、リーダーシップの経験を重ねています。CITSM 2026でMobileNetV2を用いた米の品質分類に関する深層学習の研究論文を発表しました。学業以外ではDapur Seniの運営に携わり、Google Developer Group on Campus (GDGoC)でUI/UX、Web開発、モバイル、AI/MLを学び、Digital Talent Scholarship x Oracle AcademyのJava Fundamentals and Programmingコースを修了しました。",
+    "publicationAbstract": "精米の目視検査は主観的で、効率にも課題があります。本研究では、完全粒、砕粒、白濁粒、変色粒の4種類を対象に、スマートフォンを用いた実用的な検査パイプラインを検討します。低コストの小型ライトボックスで単粒画像1,000枚をバランスよく収集し、Gaussian filtering、HSV/Otsu segmentation、convex-hull masking、square padding、正規化を適用しました。予測性能と実運用性を評価するため、MobileNetV2、ResNet50、EfficientNetB0を同一の2段階ImageNet転移学習手順で学習し、層化5分割交差検証で評価しました。MobileNetV2の平均精度は90.0%（SD 2.9%）、ResNet50は93.7%（SD 2.2%）、EfficientNetB0は92.8%（SD 2.7%）でしたが、差は統計的に有意ではありませんでした（Friedman p = 0.2415）。MobileNetV2はパラメーター数2.59 M、モデルサイズ10.45 MB、推論時間168.78 ms/画像で、ResNet50より大幅に軽量です。複数粒の分析用に、モデルをStreamlitの試作アプリRicelyticsへ統合しました。本研究の貢献は、低コストな米品質検査に向けた、効率性を重視する根拠に基づいたベースラインの提示であり、精度の優位性を主張するものではありません。",
+    "techStack": "技術スタック",
+    "techCategories": {
+      "frontend": "フロントエンド",
+      "backend": "バックエンド",
+      "mobile": "モバイル",
+      "data": "データサイエンス & AI",
+      "database": "データベース",
+      "tools": "DevOps & ツール",
+      "cloud": "クラウド & ホスティング",
+      "workflow": "手法 & ワークフロー"
+    }
+  },
+  "experience": {
+    "eyebrow": "キャリアの主な実績",
+    "title": "職務経験と実績",
+    "description": "これまでの職務、主なプロジェクト、継続的な学びを時系列で紹介します。",
+    "internship": "インターンシップ",
+    "viewCertificate": "認定証を見る",
+    "present": "現在",
+    "descriptions": {
+      "1": "NessusやMetasploitを用いた脆弱性評価・侵入テスト（VAPT）を実施し、Wiresharkでネットワークトラフィックを分析しました。リアルタイムの脅威監視に向けてWazuh SIEMを設定し、AutopsyとFTK Imagerを使ったデジタルフォレンジック調査も支援しました。",
+      "2": "Pythonを用いた構造化データ収集と探索的データ分析を管理し、TableauとData Studioで運用ダッシュボードを設計しました。また、Orange Data Miningで分類・クラスタリングの機械学習モデルを開発しました。",
+      "3": "Pythonとスプレッドシートを用いて複雑なデータセットの探索的分析、クリーニング、前処理を一貫して実施しました。多分野のチームと協力し、分析レポート、インタラクティブな可視化、実課題に基づくキャップストーンプロジェクトを完成させました。"
+    }
+  },
+  "projects": {
+    "eyebrow": "主なプロジェクト",
+    "title": "情熱を込めて制作しました。",
+    "description": "技術スキルと実用的な解決策をさまざまな分野で紹介するプロジェクト集です。",
+    "searchLabel": "プロジェクト名で検索",
+    "searchPlaceholder": "プロジェクト名で検索…",
+    "categoryLabel": "プロジェクトのカテゴリー",
+    "categories": {
+      "All": "すべて",
+      "Web": "Web",
+      "Web3": "Web3",
+      "Mobile": "モバイル",
+      "AI": "AI",
+      "Data Science": "データサイエンス"
+    },
+    "allProjects": "すべてのプロジェクト",
+    "categoryProjects": "{category}のプロジェクト",
+    "resultCount": "{count}件のプロジェクト",
+    "noProjects": "プロジェクトが見つかりません",
+    "emptyDescription": "別のキーワードまたはカテゴリーをお試しください。",
+    "resetFilters": "フィルターをリセット",
+    "showMore": "さらに表示",
+    "githubRepository": "{title}のGitHubリポジトリ",
+    "liveDemo": "{title}のデモを開く",
+    "githubTooltip": "GitHub",
+    "demoTooltip": "デモ",
+    "descriptions": {
+      "1": "植民地時代から独立後まで、インドネシアの国民的英雄たちの歴史的な闘いを紹介するデジタル教育プラットフォームです。",
+      "2": "学生、教職員の要望対応を効率化し、解決状況を追跡しながら、施設やサービスの管理を改善するキャンパス向け報告プラットフォームです。",
+      "3": "カテゴリー検索、参加登録、講師管理、取引管理を備えた、ワークショップ検索とイベント予約のプラットフォームです。",
+      "4": "複数の都市にある柔軟なオフィススペースを検索、閲覧、予約できるWebアプリケーションです。",
+      "5": "部屋探し、位置情報による検索、取引処理をスムーズに行える、下宿予約と賃貸物件管理のプラットフォームです。",
+      "6": "経歴、主なプロジェクト、技術スタック、連絡先を紹介する個人ポートフォリオサイトです。",
+      "7": "建物の構造、利用者の活動、周辺温度をもとに、建物のエネルギー消費量を推定する機械学習モデルです。",
+      "8": "Masjid Jami Al Mukhlisin向けのモスク管理Webアプリケーションです。行事情報の公開と、運営委員、講師、住民の記録管理を行えます。",
+      "9": "学生と管理者向けのロール別ダッシュボード、学業記録の追跡、監査履歴を備えた学生プロフィール管理システムです。",
+      "10": "日々の予定、心の健康、体系的な問題解決、AIを活用したタスク管理を支援する個人向け生産性プラットフォームです。",
+      "11": "キャリア機会の管理と採用業務を簡素化する求人ポータル兼候補者追跡プラットフォームです。",
+      "12": "物理的・化学的な水質パラメーターに基づき、飲料水としての適性を判定する機械学習の分類モデルです。",
+      "13": "都市型シェアサイクルの時間的な傾向、天候の影響、利用パターンを分析するデータ分析ダッシュボードです。",
+      "14": "Open Journal Systems (OJS)で構築された学術誌Sharia Economic Justice Review (SEJR)のユーザーインターフェースとフロントエンドを改善しました。",
+      "15": "ソフトウェア開発者の燃え尽きにつながる身体的要因と働き方を可視化・分析するインタラクティブなダッシュボードです。",
+      "16": "学業負荷、健康指標、感情的な要素をもとに、学生のストレスレベルを評価する機械学習の分類モデルです。",
+      "17": "宇宙をテーマにした放置型資源採掘と艦隊管理を楽しめるWeb3 GameFiプラットフォームです。宇宙船の派遣、鉱物採掘、トークン化資産の精製に対応します。",
+      "18": "MobileNetV2の深層学習アーキテクチャを用いて、デジタル画像から米の品質を評価するコンピュータービジョンアプリケーションです。",
+      "19": "深層学習パイプライン、探索的データ分析、インタラクティブなStreamlitダッシュボードを備えた、生成AIと画像分析の統合プラットフォームです。",
+      "20": "組織内のチームを対象に、従業員満足度、業績指標、定着傾向を分析する人事分析プロジェクトです。",
+      "21": "MobileNetV2、ResNet50、EfficientNetB0などの畳み込みニューラルネットワーク（CNN）を比較し、米の品質を評価・分類するコンピュータービジョンシステムです。",
+      "22": "技術プロジェクト、職務経験、実績、認定資格を紹介する個人ポートフォリオサイトです。",
+      "23": "社会人口統計要因と学期初期の成績指標から、学生の中退リスクと学業達成度を予測する機械学習・データ分析プロジェクトです。",
+      "24": "Hololiveの白上フブキの個性や設定を、ローカライズされた会話、文脈に応じた記憶、インタラクティブなスラッシュコマンドで再現するAI搭載Discordボットです。",
+      "25": "『I Became The Villain The Hero Is Obsessed With』の非公式ファン制作Webリーダーです。テーマや文字組みを調整でき、EPUB/PDFをダウンロードできます。"
+    }
+  },
+  "contact": {
+    "eyebrow": "お問い合わせ",
+    "title": "一緒に何かを作りませんか。",
+    "description": "プロジェクトのご相談やコラボレーションをご希望ですか？メッセージまたはSNSからご連絡ください。",
+    "form": {
+      "fields": {
+        "name": {
+          "label": "お名前 *",
+          "placeholder": "例：山田 太郎…"
+        },
+        "email": {
+          "label": "メールアドレス *",
+          "placeholder": "例：taro@example.com…"
+        },
+        "subject": {
+          "label": "件名 *",
+          "placeholder": "例：プロジェクトのご相談…"
+        },
+        "message": {
+          "label": "メッセージ *",
+          "placeholder": "プロジェクトの内容や予定、ご相談内容をお聞かせください…"
+        }
+      },
+      "validation": {
+        "name": "お名前は5文字以上で入力してください。",
+        "email": "有効なメールアドレスを入力してください。",
+        "subject": "件名は5文字以上で入力してください。",
+        "message": "メッセージは20文字以上で入力してください。"
+      },
+      "status": {
+        "recaptchaLoading": "reCAPTCHAの準備ができていません。少し待ってから再度お試しください。",
+        "success": "メッセージを送信しました。近日中に返信いたします。",
+        "invalidSubmission": "入力内容を確認して、もう一度お試しください。",
+        "missingRecaptcha": "reCAPTCHAの確認ができません。ページを再読み込みして、もう一度お試しください。",
+        "recaptchaFailed": "reCAPTCHAの確認に失敗しました。もう一度お試しください。",
+        "sendFailed": "メッセージを送信できませんでした。時間をおいて再度お試しください。",
+        "recaptchaTimeout": "reCAPTCHAの確認がタイムアウトしました。もう一度お試しください。",
+        "sending": "送信中…",
+        "send": "メッセージを送信"
+      },
+      "privacy": "このサイトはreCAPTCHAで保護されています。Googleの",
+      "privacyPolicy": "プライバシーポリシー",
+      "and": "および",
+      "terms": "利用規約",
+      "apply": "が適用されます。"
+    }
+  },
+  "preview": {
+    "loadingDocument": "ドキュメントを読み込み中…",
+    "preparing": "ドキュメントのプレビューを準備中…",
+    "goBack": "前のページへ戻る"
+  },
+  "notFound": {
+    "title": "404 – ページが見つかりません",
+    "description": "このページは存在しないか、移動しました。ホームに戻って引き続きご覧ください。",
+    "backHome": "ホームへ戻る"
+  },
+  "footer": {
+    "copyright": "© {year} {name}"
+  }
+}

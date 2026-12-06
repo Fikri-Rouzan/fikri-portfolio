@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { motion } from "motion/react";
 import { FolderSearch } from "lucide-react";
 
 interface ProjectEmptyStateProps {
@@ -7,6 +9,8 @@ interface ProjectEmptyStateProps {
 }
 
 export function ProjectEmptyState({ onReset }: ProjectEmptyStateProps) {
+  const t = useTranslations("projects");
+
   return (
     <div
       role="status"
@@ -19,18 +23,24 @@ export function ProjectEmptyState({ onReset }: ProjectEmptyStateProps) {
         />
       </div>
       <h3 className="font-heading font-bold text-base sm:text-lg mb-2">
-        No Projects Found
+        {t("noProjects")}
       </h3>
       <p className="font-mono text-xs sm:text-sm text-foreground/70 max-w-sm mb-5 text-pretty">
-        Try a different search term or category.
+        {t("emptyDescription")}
       </p>
-      <button
+      <motion.button
         type="button"
         onClick={onReset}
+        whileHover={{
+          x: -2,
+          y: -3,
+          transition: { duration: 0.15, ease: "easeOut" },
+        }}
+        whileTap={{ scale: 0.96 }}
         className="px-4 py-2 rounded-base border-2 border-border bg-main text-white font-mono text-xs sm:text-sm font-bold shadow-shadow-sm hover:shadow-shadow cursor-pointer"
       >
-        Reset Filters
-      </button>
+        {t("resetFilters")}
+      </motion.button>
     </div>
   );
 }

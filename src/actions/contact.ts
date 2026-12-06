@@ -19,14 +19,14 @@ export async function sendContactEmail({
   if (!validation.success) {
     return {
       success: false,
-      error: "Invalid form submission. Please check your input fields.",
+      error: "invalidSubmission" as const,
     };
   }
 
   if (!token) {
     return {
       success: false,
-      error: "reCAPTCHA verification missing. Please refresh and try again.",
+      error: "missingRecaptcha" as const,
     };
   }
 
@@ -49,7 +49,7 @@ export async function sendContactEmail({
     if (!recaptchaData.success || recaptchaData.score < 0.5) {
       return {
         success: false,
-        error: "reCAPTCHA verification failed. Please try again.",
+        error: "recaptchaFailed" as const,
       };
     }
 
@@ -65,14 +65,14 @@ export async function sendContactEmail({
     });
 
     if (error) {
-      return { success: false, error: error.message };
+      return { success: false, error: "sendFailed" as const };
     }
 
     return { success: true };
   } catch {
     return {
       success: false,
-      error: "Failed to send message. Please try again later.",
+      error: "sendFailed" as const,
     };
   }
 }

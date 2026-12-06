@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "name": "Muhammad Fikri Rouzan Ash Shidik",
+    "description": "Portofolio pribadi Muhammad Fikri Rouzan Ash Shidik yang menampilkan proyek sains data, model machine learning, aplikasi web full-stack, dan pencapaian teknis.",
+    "title": "Muhammad Fikri Rouzan Ash Shidik",
+    "homeDescription": "Portofolio pribadi Muhammad Fikri Rouzan Ash Shidik yang menampilkan proyek teknis, kemampuan rekayasa perangkat lunak, dan pencapaian profesional.",
+    "aboutTitle": "Tentang Saya",
+    "aboutDescription": "Kenali latar belakang, keterampilan teknis, dan perjalanan saya di bidang rekayasa perangkat lunak dan sains data.",
+    "experienceTitle": "Pengalaman",
+    "experienceDescription": "Linimasa pengalaman profesional, pencapaian penting, dan perjalanan karier saya.",
+    "projectsTitle": "Proyek",
+    "projectsDescription": "Kumpulan proyek teknis, aplikasi web full-stack, alur machine learning, dan solusi perangkat lunak praktis.",
+    "contactTitle": "Kontak",
+    "contactDescription": "Hubungi saya untuk pertanyaan proyek, kolaborasi, atau peluang teknis.",
+    "notFoundTitle": "404 - Halaman Tidak Ditemukan",
+    "notFoundDescription": "Halaman atau dokumen yang Anda cari tidak ada atau telah dipindahkan.",
+    "previewPrefix": "Pratinjau Dokumen",
+    "previewDescription": "Pratinjau dokumen untuk {title}",
+    "keywords": [
+      "Muhammad Fikri Rouzan Ash Shidik",
+      "Fikri Rouzan",
+      "Data Scientist",
+      "Full-Stack Web Developer",
+      "Teknik Informatika",
+      "UIN Syarif Hidayatullah Jakarta",
+      "Portofolio"
+    ]
+  },
+  "common": {
+    "skipToContent": "Lewati ke Konten Utama",
+    "openToWork": "Terbuka untuk Pekerjaan",
+    "nav": {
+      "home": "Beranda",
+      "about": "Tentang",
+      "experience": "Pengalaman",
+      "projects": "Proyek",
+      "contact": "Kontak",
+      "label": "Navigasi utama"
+    },
+    "theme": {
+      "toggle": "Ganti tema",
+      "dark": "Mode gelap",
+      "light": "Mode terang"
+    },
+    "language": {
+      "select": "Pilih bahasa",
+      "english": "Bahasa Inggris",
+      "indonesian": "Bahasa Indonesia",
+      "japanese": "Bahasa Jepang"
+    },
+    "social": {
+      "email": "Email",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "scholar": "Google Scholar"
+    }
+  },
+  "home": {
+    "greeting": "Halo, saya Muhammad Fikri Rouzan Ash Shidik.",
+    "description": "Mahasiswa tingkat akhir Teknik Informatika di UIN Syarif Hidayatullah Jakarta dengan pengalaman langsung di bidang sains data dan pengembangan web full-stack. Menguasai Python, SQL, React, dan Laravel, dengan fokus membangun aplikasi praktis, skalabel, dan berbasis data.",
+    "viewProjects": "Lihat Proyek",
+    "viewCv": "Lihat CV",
+    "techStack": "Teknologi yang Digunakan",
+    "githubContributions": "Kontribusi GitHub",
+    "activityGraph": "Grafik Aktivitas",
+    "contributionsLastYear": "kontribusi dalam setahun terakhir",
+    "githubAlt": "Kontribusi GitHub oleh {name}"
+  },
+  "about": {
+    "eyebrow": "Tentang Saya",
+    "name": "Muhammad Fikri Rouzan Ash Shidik",
+    "subtitle": "Ringkasan latar belakang, keahlian teknis, dan perjalanan saya di dunia teknologi.",
+    "bio": [
+      "Mahasiswa tingkat akhir Teknik Informatika di UIN Syarif Hidayatullah Jakarta dengan pengalaman langsung di bidang sains data dan pengembangan web full-stack. Menguasai Python, SQL, React, dan Laravel, dengan fokus membangun aplikasi praktis, skalabel, dan berbasis data.",
+      "Sepanjang studi dan pengerjaan proyek, saya mengembangkan keahlian praktis dalam framework frontend modern, arsitektur API backend, dan pipeline machine learning. Saya terus mengikuti perkembangan ekosistem teknologi dengan tetap berfokus pada kode yang bersih dan mudah dipelihara."
+    ],
+    "imageAlt": "Muhammad Fikri Rouzan Ash Shidik",
+    "email": "Email",
+    "location": "Lokasi",
+    "locationValue": "Tangerang Selatan, Indonesia",
+    "started": "Mulai pada",
+    "gpa": "IPK",
+    "viewCv": "Lihat CV",
+    "milestonesTitle": "Pencapaian & Prestasi",
+    "milestoneGroup": "Kategori pencapaian",
+    "tabs": {
+      "education": "Pendidikan",
+      "certifications": "Sertifikasi",
+      "publications": "Publikasi"
+    },
+    "showMore": "Lihat Selengkapnya",
+    "showLess": "Tampilkan Lebih Sedikit",
+    "issuedExpires": "Diterbitkan {issued} · Berlaku hingga {expires}",
+    "publicationAdded": "Ditambahkan {date}",
+    "viewCertificate": "Lihat Sertifikat",
+    "viewPublication": "Lihat Publikasi",
+    "educationPeriod": "Sep 2023 – Sekarang",
+    "educationUniversity": "Universitas Islam Negeri Syarif Hidayatullah Jakarta",
+    "educationMajor": "Teknik Informatika",
+    "educationDescription": "Mahasiswa tingkat akhir Teknik Informatika dengan IPK 3,77 / 4,00, menyeimbangkan pencapaian riset, pelatihan teknis khusus, dan kepemimpinan. Menerbitkan makalah riset deep learning tentang klasifikasi kualitas beras menggunakan arsitektur MobileNetV2 di CITSM 2026. Di luar akademik, saya terlibat dalam pengelolaan Dapur Seni, mempelajari UI/UX, pengembangan web, mobile, dan AI/ML melalui Google Developer Group on Campus (GDGoC), serta menyelesaikan jalur Java Fundamentals and Programming dari Digital Talent Scholarship x Oracle Academy.",
+    "publicationAbstract": "Inspeksi visual beras giling secara manual bersifat subjektif dan tidak efisien. Studi ini meneliti alur inspeksi berbasis smartphone yang praktis untuk empat kelas kualitas fisik: Utuh, Patah, Berkapur, dan Berubah Warna. Dataset utama yang seimbang terdiri atas 1.000 citra butir tunggal, diambil menggunakan mini lightbox berbiaya rendah lalu diproses dengan Gaussian filtering, segmentasi HSV/Otsu, convex-hull masking, square padding, dan normalisasi. Untuk menilai performa prediksi sekaligus kelayakan penerapan, MobileNetV2, ResNet50, dan EfficientNetB0 dilatih dengan protokol transfer learning ImageNet dua tahap yang sama dan dievaluasi melalui stratified five-fold cross-validation. MobileNetV2 mencapai akurasi rata-rata 90,0% (SD 2,9%), dibandingkan 93,7% (SD 2,2%) untuk ResNet50 dan 92,8% (SD 2,7%) untuk EfficientNetB0; perbedaannya tidak signifikan secara statistik (Friedman p = 0,2415). MobileNetV2 hanya memerlukan 2,59 M parameter, ukuran model 10,45 MB, dan latensi inferensi 168,78 ms/citra, jauh lebih rendah daripada ResNet50. Model ini diintegrasikan ke prototipe Streamlit, Ricelytics, untuk analisis banyak butir. Kontribusi studi ini adalah baseline inspeksi kualitas beras berbiaya rendah yang efisien dan berbasis bukti, bukan klaim akurasi yang lebih unggul.",
+    "techStack": "Teknologi yang Digunakan",
+    "techCategories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "data": "Sains Data & AI",
+      "database": "Basis Data",
+      "tools": "DevOps & Alat",
+      "cloud": "Cloud & Hosting",
+      "workflow": "Metodologi & Alur Kerja"
+    }
+  },
+  "experience": {
+    "eyebrow": "Sorotan Karier",
+    "title": "Pengalaman & Pencapaian",
+    "description": "Linimasa peran profesional, proyek utama, dan perjalanan belajar berkelanjutan saya.",
+    "internship": "Magang",
+    "viewCertificate": "Lihat Sertifikat",
+    "present": "Sekarang",
+    "descriptions": {
+      "1": "Melaksanakan Vulnerability Assessment and Penetration Testing (VAPT) menyeluruh menggunakan Nessus dan Metasploit, menganalisis lalu lintas jaringan dengan Wireshark, mengonfigurasi SIEM Wazuh untuk pemantauan ancaman waktu nyata, serta membantu investigasi forensik digital menggunakan Autopsy dan FTK Imager.",
+      "2": "Mengelola alur pengumpulan data terstruktur dan analisis eksploratif menggunakan Python, merancang dashboard operasional interaktif di Tableau dan Data Studio, serta mengembangkan model machine learning klasifikasi dan clustering melalui Orange Data Mining.",
+      "3": "Melakukan analisis eksploratif, pembersihan, dan prapemrosesan menyeluruh pada dataset kompleks menggunakan Python dan spreadsheet. Berkolaborasi dengan tim multidisiplin untuk menyusun laporan analitis, visualisasi interaktif, dan proyek capstone dunia nyata."
+    }
+  },
+  "projects": {
+    "eyebrow": "Proyek Pilihan",
+    "title": "Dibuat dengan Sepenuh Hati.",
+    "description": "Kumpulan karya pilihan yang menampilkan keterampilan teknis dan solusi praktis di berbagai bidang.",
+    "searchLabel": "Cari proyek berdasarkan nama",
+    "searchPlaceholder": "Cari proyek berdasarkan nama…",
+    "categoryLabel": "Kategori proyek",
+    "categories": {
+      "All": "Semua",
+      "Web": "Web",
+      "Web3": "Web3",
+      "Mobile": "Mobile",
+      "AI": "AI",
+      "Data Science": "Sains Data"
+    },
+    "allProjects": "Semua Proyek",
+    "categoryProjects": "Proyek {category}",
+    "resultCount": "{count} proyek ditemukan",
+    "noProjects": "Proyek Tidak Ditemukan",
+    "emptyDescription": "Coba kata kunci atau kategori lain.",
+    "resetFilters": "Atur Ulang Filter",
+    "showMore": "Lihat Proyek Lainnya",
+    "githubRepository": "Repositori GitHub {title}",
+    "liveDemo": "Demo langsung {title}",
+    "githubTooltip": "GitHub",
+    "demoTooltip": "Demo",
+    "descriptions": {
+      "1": "Platform edukasi digital yang menampilkan perjuangan bersejarah para pahlawan nasional Indonesia dari masa kolonial hingga setelah kemerdekaan.",
+      "2": "Platform pelaporan kampus interaktif untuk menyederhanakan penanganan keluhan mahasiswa, dosen, dan staf, melacak penyelesaian, serta meningkatkan pengelolaan fasilitas dan layanan.",
+      "3": "Platform pencarian lokakarya dan pengelolaan pemesanan acara dengan fitur penelusuran kategori, pendaftaran peserta, pelacakan instruktur, dan pengelolaan transaksi.",
+      "4": "Aplikasi web interaktif untuk menelusuri, menjelajahi, dan memesan ruang kantor fleksibel di berbagai kota.",
+      "5": "Platform pemesanan kos dan pengelolaan properti sewa yang memudahkan pencarian kamar, pencarian berdasarkan lokasi, dan pemrosesan transaksi otomatis.",
+      "6": "Situs portofolio pribadi modern untuk menampilkan latar belakang profesional, proyek pilihan, teknologi, dan informasi kontak saya.",
+      "7": "Model machine learning prediktif untuk memperkirakan konsumsi energi gedung berdasarkan karakteristik bangunan, aktivitas penghuni, dan suhu lingkungan.",
+      "8": "Aplikasi pengelolaan masjid berbasis web untuk Masjid Jami Al Mukhlisin, guna membagikan informasi acara dan mengelola data pengurus, penceramah, serta warga.",
+      "9": "Sistem pengelolaan profil mahasiswa dengan dashboard berbasis peran untuk mahasiswa dan administrator, pelacakan rekam akademik, serta riwayat audit.",
+      "10": "Platform produktivitas pribadi untuk menyederhanakan penjadwalan harian, pelacakan kesehatan emosional, pemecahan masalah terstruktur, dan pengelolaan tugas berbantuan AI.",
+      "11": "Portal kerja dan platform pelacakan kandidat yang menyederhanakan pengelolaan peluang karier serta alur rekrutmen.",
+      "12": "Model klasifikasi machine learning untuk menentukan kelayakan air minum berdasarkan parameter kualitas fisik dan kimia.",
+      "13": "Dashboard analitik data untuk menganalisis tren waktu, dampak cuaca, dan pola penggunaan layanan berbagi sepeda di perkotaan.",
+      "14": "Antarmuka pengguna khusus dan peningkatan frontend untuk situs jurnal Sharia Economic Justice Review (SEJR) yang dibangun dengan Open Journal Systems (OJS).",
+      "15": "Dashboard analitik interaktif untuk memetakan dan menganalisis faktor fisik serta pola kerja yang memicu burnout pada software developer.",
+      "16": "Model klasifikasi machine learning untuk menilai tingkat stres mahasiswa berdasarkan beban akademik, indikator kesehatan, dan parameter emosional.",
+      "17": "Platform Web3 GameFi bertema luar angkasa dengan penambangan sumber daya idle dan pengelolaan armada, agar pemain dapat mengerahkan kapal, menambang mineral, dan mengolah aset digital bertoken.",
+      "18": "Aplikasi computer vision untuk menilai kualitas beras dari citra digital menggunakan arsitektur deep learning MobileNetV2.",
+      "19": "Platform generative AI dan analisis citra end-to-end dengan pipeline deep learning, analisis data eksploratif, dan dashboard Streamlit interaktif.",
+      "20": "Proyek analitik sumber daya manusia untuk menganalisis kepuasan karyawan, metrik kinerja, dan pola retensi di berbagai tim organisasi.",
+      "21": "Sistem computer vision untuk menilai dan mengklasifikasikan kualitas beras dengan membandingkan arsitektur Convolutional Neural Network (CNN), termasuk MobileNetV2, ResNet50, dan EfficientNetB0.",
+      "22": "Situs portofolio pribadi untuk menampilkan proyek teknis, pengalaman profesional, pencapaian, dan sertifikasi saya.",
+      "23": "Proyek machine learning dan analitik data untuk memprediksi risiko putus studi dan keberhasilan akademik berdasarkan faktor sosiodemografis serta metrik performa semester awal.",
+      "24": "Bot Discord bertenaga AI yang menghadirkan kepribadian dan kisah Shirakami Fubuki dari Hololive melalui percakapan lokal, memori kontekstual, dan perintah slash interaktif.",
+      "25": "Pembaca web tidak resmi buatan penggemar untuk 'I Became The Villain The Hero Is Obsessed With', dengan tema yang dapat disesuaikan, kontrol tipografi, serta unduhan EPUB/PDF."
+    }
+  },
+  "contact": {
+    "eyebrow": "Hubungi Saya",
+    "title": "Mari Bangun Sesuatu Bersama.",
+    "description": "Punya ide proyek atau ingin berkolaborasi? Kirim pesan atau hubungi saya melalui media sosial.",
+    "form": {
+      "fields": {
+        "name": {
+          "label": "Nama *",
+          "placeholder": "mis. Budi Santoso…"
+        },
+        "email": {
+          "label": "Email *",
+          "placeholder": "mis. budi@example.com…"
+        },
+        "subject": {
+          "label": "Subjek *",
+          "placeholder": "mis. Pertanyaan Proyek…"
+        },
+        "message": {
+          "label": "Pesan *",
+          "placeholder": "Ceritakan proyek, jadwal, atau pertanyaan Anda…"
+        }
+      },
+      "validation": {
+        "name": "Nama harus terdiri dari minimal 5 karakter.",
+        "email": "Masukkan alamat email yang valid.",
+        "subject": "Subjek harus terdiri dari minimal 5 karakter.",
+        "message": "Pesan harus terdiri dari minimal 20 karakter."
+      },
+      "status": {
+        "recaptchaLoading": "reCAPTCHA belum siap. Coba lagi sebentar.",
+        "success": "Pesan berhasil dikirim! Saya akan segera menghubungi Anda.",
+        "invalidSubmission": "Periksa isian Anda, lalu coba lagi.",
+        "missingRecaptcha": "Verifikasi reCAPTCHA tidak tersedia. Muat ulang halaman lalu coba lagi.",
+        "recaptchaFailed": "Verifikasi reCAPTCHA gagal. Silakan coba lagi.",
+        "sendFailed": "Pesan tidak dapat dikirim. Silakan coba lagi nanti.",
+        "recaptchaTimeout": "Verifikasi reCAPTCHA kehabisan waktu. Silakan coba lagi.",
+        "sending": "Mengirim…",
+        "send": "Kirim Pesan"
+      },
+      "privacy": "Situs ini dilindungi oleh reCAPTCHA. Kebijakan",
+      "privacyPolicy": "Privasi",
+      "and": "dan",
+      "terms": "Persyaratan Layanan",
+      "apply": "Google berlaku."
+    }
+  },
+  "preview": {
+    "loadingDocument": "Memuat dokumen…",
+    "preparing": "Menyiapkan pratinjau dokumen…",
+    "goBack": "Kembali"
+  },
+  "notFound": {
+    "title": "404 – Halaman Tidak Ditemukan",
+    "description": "Halaman ini tidak ada atau telah dipindahkan. Kembali ke beranda untuk melanjutkan penjelajahan.",
+    "backHome": "Kembali ke Beranda"
+  },
+  "footer": {
+    "copyright": "© {year} {name}"
+  }
+}

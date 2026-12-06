@@ -1,8 +1,8 @@
 import { ElementType } from "react";
 import { ContactFormData } from "@/lib/schemas/contact";
+import { LinkedinMono } from "@/components/icons/linkedin-mono";
 import { FaEnvelope, FaMapPin } from "react-icons/fa6";
 import { Github, GoogleScholar } from "@thesvg/react";
-import { LinkedinMono } from "@/components/icons/linkedin-mono";
 
 export interface FormFieldConfig {
   name: keyof ContactFormData;

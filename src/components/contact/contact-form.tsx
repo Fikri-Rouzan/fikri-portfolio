@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -8,13 +9,25 @@ import {
   useGoogleReCaptcha,
 } from "react-google-recaptcha-v3";
 import { motion } from "motion/react";
-import { contactSchema, ContactFormData } from "@/lib/schemas/contact";
+import { createContactSchema, ContactFormData } from "@/lib/schemas/contact";
 import { sendContactEmail } from "@/actions/contact";
 import { FORM_FIELDS } from "@/data/contact";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 function FormFields() {
   const { executeRecaptcha } = useGoogleReCaptcha();
+
+  const t = useTranslations("contact.form");
+  const contactSchema = React.useMemo(
+    () =>
+      createContactSchema({
+        name: t("validation.name"),
+        email: t("validation.email"),
+        subject: t("validation.subject"),
+        message: t("validation.message"),
+      }),
+    [t],
+  );
   const [status, setStatus] = React.useState<{
     type: "success" | "error" | null;
     message: string;
@@ -36,14 +49,24 @@ function FormFields() {
     if (!executeRecaptcha) {
       setStatus({
         type: "error",
-        message: "reCAPTCHA is not ready yet. Please try again in a moment.",
+        message: t("status.recaptchaLoading"),
+      });
+      return;
+    }
+
+    let token: string;
+
+    try {
+      token = await executeRecaptcha("contact_form");
+    } catch {
+      setStatus({
+        type: "error",
+        message: t("status.recaptchaTimeout"),
       });
       return;
     }
 
     try {
-      const token = await executeRecaptcha("contact_form");
-
       const result = await sendContactEmail({
         formData: data,
         token,
@@ -52,21 +75,19 @@ function FormFields() {
       if (result.success) {
         setStatus({
           type: "success",
-          message: "Message sent successfully! I'll get back to you soon.",
+          message: t("status.success"),
         });
         reset();
       } else {
         setStatus({
           type: "error",
-          message:
-            result.error ||
-            "Something went wrong while sending your message. Please try again.",
+          message: t(`status.${result.error}`),
         });
       }
     } catch {
       setStatus({
         type: "error",
-        message: "reCAPTCHA verification timed out. Please try again.",
+        message: t("status.sendFailed"),
       });
     }
   };
@@ -111,7 +132,7 @@ function FormFields() {
                 htmlFor={`contact-${field.name}`}
                 className="font-mono text-xs sm:text-sm uppercase tracking-wider text-foreground"
               >
-                {field.label}
+                {t(`fields.${field.name}.label`)}
               </label>
 
               {field.type === "textarea" ? (
@@ -120,7 +141,7 @@ function FormFields() {
                   id={`contact-${field.name}`}
                   rows={field.rows || 5}
                   autoComplete={field.autoComplete}
-                  placeholder={field.placeholder}
+                  placeholder={t(`fields.${field.name}.placeholder`)}
                   disabled={isSubmitting}
                   aria-invalid={fieldError ? true : undefined}
                   aria-describedby={
@@ -135,7 +156,7 @@ function FormFields() {
                   type={field.type}
                   autoComplete={field.autoComplete}
                   spellCheck={field.type === "email" ? false : undefined}
-                  placeholder={field.placeholder}
+                  placeholder={t(`fields.${field.name}.placeholder`)}
                   disabled={isSubmitting}
                   aria-invalid={fieldError ? true : undefined}
                   aria-describedby={
@@ -181,37 +202,37 @@ function FormFields() {
                 className="w-4 h-4 motion-safe:animate-spin"
                 aria-hidden="true"
               />
-              <span>Sending…</span>
+              <span>{t("status.sending")}</span>
             </>
           ) : (
             <>
               <Send className="w-4 h-4" aria-hidden="true" />
-              <span>Send Message</span>
+              <span>{t("status.send")}</span>
             </>
           )}
         </motion.button>
       </div>
 
       <p className="font-sans text-xs text-foreground/70 text-pretty">
-        This site is protected by reCAPTCHA. The Google{" "}
+        {t("privacy")}{" "}
         <a
           href="https://policies.google.com/privacy"
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-main"
         >
-          Privacy Policy
+          {t("privacyPolicy")}
         </a>{" "}
-        and{" "}
+        {t("and")}{" "}
         <a
           href="https://policies.google.com/terms"
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-main"
         >
-          Terms of Service
+          {t("terms")}
         </a>{" "}
-        apply.
+        {t("apply")}
       </p>
     </form>
   );

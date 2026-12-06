@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { MARQUEE_ROW_1, MARQUEE_ROW_2, TechStackItem } from "@/data/marquee";
 
 function MarqueeRow({
@@ -52,6 +53,8 @@ function MarqueeRow({
 }
 
 export function TechMarquee() {
+  const t = useTranslations("home");
+
   return (
     <div className="w-full flex flex-col gap-3 py-2 my-2 overflow-hidden">
       <div className="relative flex items-center justify-center my-2">
@@ -59,7 +62,7 @@ export function TechMarquee() {
           <div className="w-full border-t-2 border-border" />
         </div>
         <h2 className="relative px-4 bg-background font-mono text-xs sm:text-sm font-bold text-foreground/80 tracking-wider uppercase">
-          Tech Stack
+          {t("techStack")}
         </h2>
       </div>
 

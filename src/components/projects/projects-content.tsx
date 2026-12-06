@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
 import { PROJECTS, PROJECT_CATEGORIES, ProjectCategory } from "@/data/projects";
 import { ProjectCard } from "@/components/projects/project-card";
@@ -10,6 +11,8 @@ import { Search, Folder, ChevronDown } from "lucide-react";
 const INITIAL_VISIBLE_COUNT = 6;
 
 export function ProjectsContent() {
+  const locale = useLocale();
+  const t = useTranslations("projects");
   const [searchQuery, setSearchQuery] = React.useState("");
   const [selectedCategory, setSelectedCategory] = React.useState<
     "All" | ProjectCategory
@@ -69,14 +72,13 @@ export function ProjectsContent() {
             className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white"
             aria-hidden="true"
           />
-          FEATURED PROJECTS
+          {t("eyebrow")}
         </div>
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-heading tracking-tight mb-2 sm:mb-3 text-balance">
-          Crafted with Passion.
+          {t("title")}
         </h1>
         <p className="font-mono text-sm lg:text-base text-foreground/80 max-w-xl text-pretty">
-          A curated collection of my work, highlighting technical skills and
-          practical solutions across various domains.
+          {t("description")}
         </p>
       </div>
 
@@ -86,7 +88,7 @@ export function ProjectsContent() {
           <Search className="w-4 h-4" aria-hidden="true" />
         </div>
         <label htmlFor="project-search" className="sr-only">
-          Search projects by name
+          {t("searchLabel")}
         </label>
         <input
           id="project-search"
@@ -96,7 +98,7 @@ export function ProjectsContent() {
           spellCheck={false}
           value={searchQuery}
           onChange={handleSearchChange}
-          placeholder="Search projects by name…"
+          placeholder={t("searchPlaceholder")}
           className="w-full pl-11 pr-4 py-3 rounded-base border-2 border-border bg-secondary-background text-foreground font-sans text-base sm:text-sm placeholder:text-foreground/40 focus-visible:shadow-shadow focus:outline-none"
         />
       </div>
@@ -104,7 +106,7 @@ export function ProjectsContent() {
       {/* Category tabs */}
       <div
         role="group"
-        aria-label="Project categories"
+        aria-label={t("categoryLabel")}
         className="flex items-center gap-2 overflow-x-auto pb-2 mb-5 sm:mb-6 border-b-2 border-border scrollbar-none"
       >
         {PROJECT_CATEGORIES.map((category) => {
@@ -121,7 +123,7 @@ export function ProjectsContent() {
                   : "text-foreground/60 hover:text-foreground"
               }`}
             >
-              {category}
+              {t(`categories.${category}`)}
               {isActive && (
                 <motion.div
                   layoutId="active-project-tab"
@@ -138,12 +140,17 @@ export function ProjectsContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 mb-5 sm:mb-6 font-mono text-xs sm:text-sm">
         <h2 className="font-heading font-bold text-base sm:text-xl text-foreground">
           {selectedCategory === "All"
-            ? "All Projects"
-            : `${selectedCategory} Projects`}
+            ? t("allProjects")
+            : t("categoryProjects", {
+                category: t(`categories.${selectedCategory}`),
+              })}
         </h2>
         <span className="text-foreground/70 tabular-nums" aria-live="polite">
-          {filteredProjects.length}{" "}
-          {filteredProjects.length <= 1 ? "project" : "projects"} found
+          {t("resultCount", {
+            count: new Intl.NumberFormat(locale).format(
+              filteredProjects.length,
+            ),
+          })}
         </span>
       </div>
 
@@ -177,7 +184,7 @@ export function ProjectsContent() {
             whileTap={{ scale: 0.96 }}
             className="w-full sm:w-auto px-6 py-2.5 sm:py-3 rounded-base border-2 border-border bg-secondary-background text-foreground hover:bg-main hover:text-white font-mono text-xs sm:text-sm font-bold shadow-shadow hover:shadow-shadow-lg flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Show More</span>
+            <span>{t("showMore")}</span>
             <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </motion.button>
         </div>

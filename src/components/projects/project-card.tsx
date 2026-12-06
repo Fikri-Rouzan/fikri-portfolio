@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import { Project } from "@/data/projects";
 import { ExternalLink } from "lucide-react";
@@ -14,6 +15,8 @@ interface ProjectCardProps {
 
 export const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
   ({ project, index }, ref) => {
+    const t = useTranslations("projects");
+
     return (
       <motion.div
         ref={ref}
@@ -27,7 +30,7 @@ export const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
           y: -3,
           transition: { duration: 0.15, ease: "easeOut" },
         }}
-        className="rounded-base border-2 border-border bg-secondary-background shadow-shadow hover:shadow-shadow-lg flex flex-col overflow-hidden group"
+        className="rounded-base border-2 border-border bg-secondary-background shadow-shadow hover:shadow-shadow-lg flex flex-col overflow-hidden"
       >
         {/* Banner image */}
         <div className="relative aspect-video w-full border-b-2 border-border overflow-hidden bg-muted">
@@ -48,47 +51,70 @@ export const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
         {/* Action bar */}
         <div className="px-4 sm:px-5 pt-3 sm:pt-4 pb-2 flex items-center justify-between gap-2 border-b border-border/40">
           <span className="px-2.5 py-1 rounded-base border-2 border-border bg-background text-foreground font-mono text-[11px] sm:text-xs tracking-wider uppercase shadow-shadow-sm">
-            {project.category}
+            {t(`categories.${project.category}`)}
           </span>
 
           <div className="flex items-center gap-2">
             {project.githubUrl && (
-              <motion.a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} GitHub Repository`}
-                whileHover={{
-                  x: -1,
-                  y: -2,
-                  transition: { duration: 0.15, ease: "easeOut" },
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="p-2 rounded-base border-2 border-border bg-background text-foreground hover:bg-main hover:text-white shadow-shadow-sm hover:shadow-shadow-md flex items-center justify-center cursor-pointer"
-              >
-                <Github
-                  variant="mono"
-                  className="w-3.5 h-3.5"
+              <div className="relative group">
+                <motion.a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("githubRepository", { title: project.title })}
+                  whileHover={{
+                    x: -1,
+                    y: -2,
+                    transition: { duration: 0.15, ease: "easeOut" },
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className="p-2 rounded-base border-2 border-border bg-background text-foreground hover:bg-main hover:text-white shadow-shadow-sm hover:shadow-shadow-md flex items-center justify-center cursor-pointer"
+                >
+                  <Github
+                    variant="mono"
+                    className="w-3.5 h-3.5 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                </motion.a>
+
+                {/* Tooltip */}
+                <span
                   aria-hidden="true"
-                />
-              </motion.a>
+                  className="hidden sm:block absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-neutral-900 text-white text-[11px] font-mono rounded border border-border opacity-0 pointer-events-none group-hover:opacity-100 group-has-focus-visible:opacity-100 transition-opacity z-10 shadow-shadow-sm whitespace-nowrap"
+                >
+                  {t("githubTooltip")}
+                </span>
+              </div>
             )}
             {project.liveUrl && (
-              <motion.a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} Live Demo`}
-                whileHover={{
-                  x: -1,
-                  y: -2,
-                  transition: { duration: 0.15, ease: "easeOut" },
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="p-2 rounded-base border-2 border-border bg-background text-foreground hover:bg-main hover:text-white shadow-shadow-sm hover:shadow-shadow-md flex items-center justify-center cursor-pointer"
-              >
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </motion.a>
+              <div className="relative group">
+                <motion.a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("liveDemo", { title: project.title })}
+                  whileHover={{
+                    x: -1,
+                    y: -2,
+                    transition: { duration: 0.15, ease: "easeOut" },
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className="p-2 rounded-base border-2 border-border bg-background text-foreground hover:bg-main hover:text-white shadow-shadow-sm hover:shadow-shadow-md flex items-center justify-center cursor-pointer"
+                >
+                  <ExternalLink
+                    className="w-3.5 h-3.5 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                </motion.a>
+
+                {/* Tooltip */}
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-neutral-900 text-white text-[11px] font-mono rounded border border-border opacity-0 pointer-events-none group-hover:opacity-100 group-has-focus-visible:opacity-100 transition-opacity z-10 shadow-shadow-sm whitespace-nowrap"
+                >
+                  {t("demoTooltip")}
+                </span>
+              </div>
             )}
           </div>
         </div>
@@ -100,7 +126,7 @@ export const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
               {project.title}
             </h3>
             <p className="font-sans text-sm text-foreground/80 leading-relaxed line-clamp-5 text-pretty">
-              {project.description}
+              {t(`descriptions.${project.id}`)}
             </p>
           </div>
 

@@ -81,8 +81,17 @@
         scroll-padding-top: 5rem;
     }
 
+    html[lang="ja"] {
+        --font-space-grotesk: var(--font-mplus-rounded-1c);
+        --font-space-mono: var(--font-mplus-rounded-1c);
+    }
+
     body {
         @apply text-foreground font-sans bg-background;
+    }
+
+    input[type="search"]::-webkit-search-cancel-button {
+        cursor: pointer;
     }
 
     a,
