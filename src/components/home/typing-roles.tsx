@@ -1,16 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 const ROLES = ["Data Scientist", "Full-Stack Web Developer"];
 
 export function TypingRoles() {
+  const shouldReduceMotion = useReducedMotion();
   const [text, setText] = React.useState("");
   const [roleIndex, setRoleIndex] = React.useState(0);
   const [isDeleting, setIsDeleting] = React.useState(false);
 
   React.useEffect(() => {
+    if (shouldReduceMotion) return;
+
     const currentRole = ROLES[roleIndex];
     const typingSpeed = isDeleting ? 40 : 80;
 
@@ -32,25 +35,31 @@ export function TypingRoles() {
     }, typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [text, isDeleting, roleIndex]);
+  }, [text, isDeleting, roleIndex, shouldReduceMotion]);
 
   return (
     <div className="font-mono text-base sm:text-lg md:text-xl font-bold text-main flex items-center gap-1.5 min-h-8">
       <span className="sr-only">{ROLES.join(" & ")}</span>
-      <span aria-hidden="true">{text}</span>
-      <motion.span
-        aria-hidden="true"
-        animate={{
-          opacity: [1, 0, 1],
-          scaleY: [1, 1.25, 1],
-        }}
-        transition={{
-          duration: 0.8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="w-0.5 sm:w-1 h-4 sm:h-5 md:h-6 bg-main inline-block origin-center"
-      />
+      {shouldReduceMotion ? (
+        <span aria-hidden="true">{ROLES.join(" & ")}</span>
+      ) : (
+        <>
+          <span aria-hidden="true">{text}</span>
+          <motion.span
+            aria-hidden="true"
+            animate={{
+              opacity: [1, 0, 1],
+              scaleY: [1, 1.25, 1],
+            }}
+            transition={{
+              duration: 0.8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="w-0.5 sm:w-1 h-4 sm:h-5 md:h-6 bg-main inline-block origin-center"
+          />
+        </>
+      )}
     </div>
   );
 }

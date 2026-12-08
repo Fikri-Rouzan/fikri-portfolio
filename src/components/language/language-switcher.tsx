@@ -113,7 +113,7 @@ function LanguageSwitcherContent() {
                           { locale: nextLocale },
                         );
                       }}
-                      className={`flex min-h-9 w-full items-center justify-between gap-3 rounded-[3px] px-2.5 font-mono text-xs font-bold focus-visible:outline-none cursor-pointer ${
+                      className={`flex min-h-9 w-full items-center justify-between gap-3 rounded-[3px] px-2.5 font-mono text-xs font-bold cursor-pointer ${
                         active
                           ? "bg-main text-white focus-visible:bg-main focus-visible:text-white"
                           : "text-foreground hover:bg-background focus-visible:bg-background"

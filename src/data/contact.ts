@@ -6,9 +6,7 @@ import { Github, GoogleScholar } from "@thesvg/react";
 
 export interface FormFieldConfig {
   name: keyof ContactFormData;
-  label: string;
   type: "text" | "email" | "textarea";
-  placeholder: string;
   autoComplete?: string;
   rows?: number;
   fullWidth?: boolean;
@@ -26,33 +24,25 @@ export interface ContactItem {
 export const FORM_FIELDS: FormFieldConfig[] = [
   {
     name: "name",
-    label: "Name *",
     type: "text",
-    placeholder: "e.g. Jane Doe…",
     autoComplete: "name",
     fullWidth: false,
   },
   {
     name: "email",
-    label: "Email *",
     type: "email",
-    placeholder: "e.g. jane@example.com…",
     autoComplete: "email",
     fullWidth: false,
   },
   {
     name: "subject",
-    label: "Subject *",
     type: "text",
-    placeholder: "e.g. Project Inquiry…",
     autoComplete: "off",
     fullWidth: true,
   },
   {
     name: "message",
-    label: "Message *",
     type: "textarea",
-    placeholder: "Tell me about your project, timeline, or inquiry…",
     autoComplete: "off",
     rows: 5,
     fullWidth: true,

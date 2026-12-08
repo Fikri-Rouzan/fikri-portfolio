@@ -168,7 +168,7 @@ export default async function RootLayout({
               <main
                 id="main-content"
                 tabIndex={-1}
-                className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 focus:outline-none"
+                className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8"
               >
                 {children}
               </main>

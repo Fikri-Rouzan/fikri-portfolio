@@ -122,11 +122,6 @@ export interface TechSkill {
   variant?: "mono" | "light";
 }
 
-export const ABOUT_BIO: string[] = [
-  "Final-year Informatics Engineering student at Syarif Hidayatullah State Islamic University Jakarta with hands-on experience in data science and full-stack web development. Proficient in Python, SQL, React, and Laravel, focusing on building practical, scalable, and data-driven applications.",
-  "Throughout my academic journey and hands-on projects, I have developed practical expertise across modern frontend frameworks, backend API architectures, and machine learning pipelines. I continuously adapt to emerging tech ecosystems, maintaining a strong focus on writing clean and maintainable code.",
-];
-
 export const ABOUT_STATS: AboutStat[] = [
   {
     label: "Started in",

@@ -16,10 +16,8 @@
     --secondary-background: oklch(100% 0 0);
     --foreground: oklch(0% 0 0);
     --main: oklch(55.9% 0.226 262.087);
-    --main-foreground: oklch(0% 0 0);
     --border: oklch(0% 0 0);
     --ring: oklch(0% 0 0);
-    --overlay: oklch(0% 0 0 / 0.8);
 
     --shadow-xs: 1px 1px 0px 0px var(--border);
     --shadow-sm: 2px 2px 0px 0px var(--border);
@@ -33,17 +31,7 @@
     --background: oklch(29.23% 0.0626 270.49);
     --secondary-background: oklch(23.93% 0 0);
     --foreground: oklch(92.49% 0 0);
-    --main: oklch(55.9% 0.226 262.087);
-    --main-foreground: oklch(0% 0 0);
-    --border: oklch(0% 0 0);
     --ring: oklch(100% 0 0);
-    --overlay: oklch(0% 0 0 / 0.8);
-
-    --shadow-xs: 1px 1px 0px 0px var(--border);
-    --shadow-sm: 2px 2px 0px 0px var(--border);
-    --shadow-md: 3px 3px 0px 0px var(--border);
-    --shadow: 4px 4px 0px 0px var(--border);
-    --shadow-lg: 6px 6px 0px 0px var(--border);
 }
 
 @theme inline {
@@ -57,15 +45,8 @@
     --color-secondary-background: var(--secondary-background);
     --color-foreground: var(--foreground);
     --color-main: var(--main);
-    --color-main-foreground: var(--main-foreground);
     --color-border: var(--border);
     --color-ring: var(--ring);
-    --color-overlay: var(--overlay);
-
-    --spacing-boxShadowX: 4px;
-    --spacing-boxShadowY: 4px;
-    --spacing-reverseBoxShadowX: -4px;
-    --spacing-reverseBoxShadowY: -4px;
     --radius-base: 5px;
     --shadow-shadow-xs: var(--shadow-xs);
     --shadow-shadow-sm: var(--shadow-sm);
