@@ -39,11 +39,11 @@ export function NavbarContent() {
                   href={item.href}
                   aria-label={label}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative z-10 flex items-center justify-center rounded-full font-mono text-xs sm:text-sm font-bold transition-transform duration-150 ${
+                  className={`relative z-10 flex shrink-0 items-center justify-center rounded-full font-mono text-xs sm:text-sm font-bold transition-transform duration-150 ${
                     isActive
                       ? item.isSpecial
-                        ? "text-background px-3.5 sm:px-4 h-9 sm:h-10 gap-2"
-                        : "text-white px-3.5 sm:px-4 h-9 sm:h-10 gap-2"
+                        ? "text-background px-2.5 sm:px-4 h-9 sm:h-10 gap-1.5 sm:gap-2"
+                        : "text-white px-2.5 sm:px-4 h-9 sm:h-10 gap-1.5 sm:gap-2"
                       : item.isSpecial
                         ? "bg-foreground text-background size-9 sm:size-10 hover:scale-105 border-2 border-border shadow-shadow-sm"
                         : "text-foreground size-9 sm:size-10 hover:bg-background"
@@ -64,7 +64,9 @@ export function NavbarContent() {
                   <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
 
                   {isActive && (
-                    <span className="tracking-wide ml-0.5">{label}</span>
+                    <span className="ml-0.5 shrink-0 whitespace-nowrap tracking-wide">
+                      {label}
+                    </span>
                   )}
                 </Link>
 

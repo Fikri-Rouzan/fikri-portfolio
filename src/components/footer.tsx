@@ -21,7 +21,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="w-full border-t-2 border-border bg-secondary-background mt-auto pt-7 sm:pt-9 pb-28 sm:pb-32">
+    <footer className="w-full border-t-2 border-border bg-secondary-background mt-auto pt-7 sm:pt-9 pb-24 sm:pb-32">
       <div className="w-full px-4 sm:px-8 md:px-12 flex flex-col md:grid md:grid-cols-3 items-center gap-6">
         {/* Copyright */}
         <div
