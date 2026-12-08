@@ -53,7 +53,12 @@
       "play": "Putar",
       "pause": "Jeda",
       "shuffle": "Acak lagu",
-      "repeat": "Ulangi lagu",
+      "repeat": "Mode pengulangan",
+      "repeatModes": {
+        "off": "Pengulangan mati",
+        "playlist": "Ulangi playlist",
+        "track": "Ulangi lagu"
+      },
       "volume": "Volume"
     },
     "language": {

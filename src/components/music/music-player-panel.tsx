@@ -7,6 +7,7 @@ import {
   Pause,
   Play,
   Repeat,
+  Repeat1,
   SkipBack,
   SkipForward,
   Shuffle,
@@ -19,7 +20,7 @@ interface MusicPlayerPanelProps {
   track: MusicTrack;
   isPlaying: boolean;
   isShuffle: boolean;
-  isRepeat: boolean;
+  repeatMode: "off" | "playlist" | "track";
   currentTime: number;
   duration: number;
   volume: number;
@@ -35,6 +36,8 @@ interface MusicPlayerPanelProps {
 
 const CONTROL_BUTTON_CLASS =
   "size-7 sm:size-8 rounded-base flex items-center justify-center text-foreground hover:bg-background cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2";
+const MODE_BUTTON_CLASS =
+  "size-7 sm:size-8 rounded-base border-2 border-border shadow-shadow-sm flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2";
 
 function formatTime(time: number) {
   if (!Number.isFinite(time)) return "0:00";
@@ -57,7 +60,7 @@ export function MusicPlayerPanel({
   track,
   isPlaying,
   isShuffle,
-  isRepeat,
+  repeatMode,
   currentTime,
   duration,
   volume,
@@ -71,8 +74,11 @@ export function MusicPlayerPanel({
   onClose,
 }: MusicPlayerPanelProps) {
   const t = useTranslations("common.music");
-  const progressMax = Math.max(duration, 1);
+  const hasDuration = Number.isFinite(duration) && duration > 0;
+  const progressMax = hasDuration ? duration : 1;
+  const progressTime = hasDuration ? Math.min(currentTime, duration) : 0;
   const volumePercent = Math.round(volume * 100);
+  const repeatLabel = t(`repeatModes.${repeatMode}`);
 
   return (
     <motion.section
@@ -98,22 +104,27 @@ export function MusicPlayerPanel({
           </span>
           <span className="truncate">{t("nowPlaying")}</span>
         </div>
-        <button
+
+        {/* Close button */}
+        <motion.button
           type="button"
           onClick={onClose}
+          whileTap={{ scale: 0.94 }}
           aria-label={t("close")}
           title={t("close")}
-          className="size-6 shrink-0 rounded border border-white/60 text-white hover:bg-white/15 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-7"
+          className="size-6 sm:size-7 shrink-0 rounded-base border-2 border-border bg-secondary-background text-main shadow-shadow-sm hover:bg-background flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <X className="size-3.5 sm:size-4" aria-hidden="true" />
-        </button>
+        </motion.button>
       </div>
 
+      {/* Content */}
       <div className="p-3 sm:p-4">
         <h2 className="mb-3 truncate font-heading text-sm font-bold sm:text-base">
           {track.title}
         </h2>
 
+        {/* Music progress */}
         <div className="mb-3">
           <label className="sr-only" htmlFor="music-progress">
             {t("progress")}
@@ -125,33 +136,41 @@ export function MusicPlayerPanel({
             min={0}
             max={progressMax}
             step={1}
-            value={Math.min(currentTime, progressMax)}
+            value={progressTime}
+            disabled={!hasDuration}
             onChange={(event) => onSeek(Number(event.target.value))}
-            style={{ background: rangeBackground(currentTime, progressMax) }}
-            className="music-range w-full"
+            style={{ background: rangeBackground(progressTime, progressMax) }}
+            className="music-range w-full disabled:cursor-not-allowed disabled:opacity-50"
           />
           <div
             className="mt-1 flex justify-between font-mono text-[10px] tabular-nums text-foreground/55"
             aria-hidden="true"
           >
             <span>{formatTime(currentTime)}</span>
-            <span>{formatTime(duration)}</span>
+            <span>{hasDuration ? formatTime(duration) : "--:--"}</span>
           </div>
         </div>
 
+        {/* Controls */}
         <div className="mb-3 flex items-center justify-between gap-1">
-          <button
+          {/* Shuffle button */}
+          <motion.button
             type="button"
             onClick={onToggleShuffle}
+            whileTap={{ scale: 0.94 }}
             aria-label={t("shuffle")}
             aria-pressed={isShuffle}
             title={t("shuffle")}
-            className={`${CONTROL_BUTTON_CLASS} ${
-              isShuffle ? "bg-main text-white hover:bg-main/90" : ""
+            className={`${MODE_BUTTON_CLASS} ${
+              isShuffle
+                ? "bg-main text-white hover:bg-main/90"
+                : "bg-background text-foreground hover:bg-main hover:text-white"
             }`}
           >
             <Shuffle className="size-3.5 sm:size-4" aria-hidden="true" />
-          </button>
+          </motion.button>
+
+          {/* Previous button */}
           <button
             type="button"
             onClick={onPrevious}
@@ -161,6 +180,8 @@ export function MusicPlayerPanel({
           >
             <SkipBack className="size-3.5 sm:size-4" aria-hidden="true" />
           </button>
+
+          {/* Play/Pause button */}
           <motion.button
             type="button"
             onClick={onTogglePlay}
@@ -181,6 +202,8 @@ export function MusicPlayerPanel({
               />
             )}
           </motion.button>
+
+          {/* Next button */}
           <button
             type="button"
             onClick={onNext}
@@ -190,20 +213,30 @@ export function MusicPlayerPanel({
           >
             <SkipForward className="size-3.5 sm:size-4" aria-hidden="true" />
           </button>
-          <button
+
+          {/* Repeat button */}
+          <motion.button
             type="button"
             onClick={onToggleRepeat}
-            aria-label={t("repeat")}
-            aria-pressed={isRepeat}
-            title={t("repeat")}
-            className={`${CONTROL_BUTTON_CLASS} ${
-              isRepeat ? "bg-main text-white hover:bg-main/90" : ""
+            whileTap={{ scale: 0.94 }}
+            aria-label={`${t("repeat")}: ${repeatLabel}`}
+            aria-pressed={repeatMode !== "off"}
+            title={repeatLabel}
+            className={`${MODE_BUTTON_CLASS} ${
+              repeatMode !== "off"
+                ? "bg-main text-white hover:bg-main/90"
+                : "bg-background text-foreground hover:bg-main hover:text-white"
             }`}
           >
-            <Repeat className="size-3.5 sm:size-4" aria-hidden="true" />
-          </button>
+            {repeatMode === "track" ? (
+              <Repeat1 className="size-3.5 sm:size-4" aria-hidden="true" />
+            ) : (
+              <Repeat className="size-3.5 sm:size-4" aria-hidden="true" />
+            )}
+          </motion.button>
         </div>
 
+        {/* Volume */}
         <div className="flex items-center gap-2 border-t border-border/40 pt-3">
           {volumePercent === 0 ? (
             <VolumeX

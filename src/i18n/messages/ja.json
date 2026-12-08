@@ -53,7 +53,12 @@
       "play": "再生",
       "pause": "一時停止",
       "shuffle": "シャッフル",
-      "repeat": "曲をリピート",
+      "repeat": "リピートモード",
+      "repeatModes": {
+        "off": "リピートなし",
+        "playlist": "プレイリストをリピート",
+        "track": "曲をリピート"
+      },
       "volume": "音量"
     },
     "language": {

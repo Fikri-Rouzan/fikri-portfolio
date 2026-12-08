@@ -53,7 +53,12 @@
       "play": "Play",
       "pause": "Pause",
       "shuffle": "Shuffle",
-      "repeat": "Repeat track",
+      "repeat": "Repeat mode",
+      "repeatModes": {
+        "off": "Repeat off",
+        "playlist": "Repeat playlist",
+        "track": "Repeat track"
+      },
       "volume": "Volume"
     },
     "language": {

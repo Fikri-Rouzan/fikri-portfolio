@@ -7,25 +7,35 @@ import { MUSIC_TRACKS } from "@/data/music";
 import { MusicPlayerPanel } from "@/components/music/music-player-panel";
 import { MusicPlayerTrigger } from "@/components/music/music-player-trigger";
 
-function getRandomTrackIndex(currentIndex: number) {
-  if (MUSIC_TRACKS.length < 2) return currentIndex;
-
-  const availableIndexes = MUSIC_TRACKS.map((_, index) => index).filter(
+function getShuffledTrackIndexes(currentIndex: number) {
+  const indexes = MUSIC_TRACKS.map((_, index) => index).filter(
     (index) => index !== currentIndex,
   );
 
-  return availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+  for (let index = indexes.length - 1; index > 0; index--) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [indexes[index], indexes[randomIndex]] = [
+      indexes[randomIndex],
+      indexes[index],
+    ];
+  }
+
+  return indexes;
 }
 
 export function MusicPlayer() {
   const pathname = usePathname();
   const audioRef = React.useRef<HTMLAudioElement>(null);
   const previousTrackId = React.useRef(MUSIC_TRACKS[0].id);
+  const shuffledTrackIndexes = React.useRef<number[]>([]);
+  const hasAutoPlayedOnFirstOpen = React.useRef(false);
   const [isOpen, setIsOpen] = React.useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = React.useState(0);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [isShuffle, setIsShuffle] = React.useState(false);
-  const [isRepeat, setIsRepeat] = React.useState(false);
+  const [repeatMode, setRepeatMode] = React.useState<
+    "off" | "playlist" | "track"
+  >("off");
   const [currentTime, setCurrentTime] = React.useState(0);
   const [duration, setDuration] = React.useState(0);
   const [volume, setVolume] = React.useState(0.15);
@@ -63,11 +73,46 @@ export function MusicPlayer() {
   }, [isOpen]);
 
   const handleNext = () => {
-    const nextIndex = isShuffle
-      ? getRandomTrackIndex(currentTrackIndex)
-      : (currentTrackIndex + 1) % MUSIC_TRACKS.length;
+    let nextIndex: number;
+
+    if (isShuffle) {
+      if (shuffledTrackIndexes.current.length === 0) {
+        shuffledTrackIndexes.current =
+          getShuffledTrackIndexes(currentTrackIndex);
+      }
+      nextIndex = shuffledTrackIndexes.current.shift() ?? currentTrackIndex;
+    } else {
+      nextIndex = (currentTrackIndex + 1) % MUSIC_TRACKS.length;
+    }
 
     setCurrentTrackIndex(nextIndex);
+  };
+
+  const handleTrackEnded = () => {
+    if (repeatMode === "track") return;
+
+    let nextIndex: number | undefined;
+
+    if (isShuffle) {
+      nextIndex = shuffledTrackIndexes.current.shift();
+      if (nextIndex === undefined && repeatMode === "playlist") {
+        shuffledTrackIndexes.current =
+          getShuffledTrackIndexes(currentTrackIndex);
+        nextIndex = shuffledTrackIndexes.current.shift();
+      }
+    } else if (currentTrackIndex < MUSIC_TRACKS.length - 1) {
+      nextIndex = currentTrackIndex + 1;
+    } else if (repeatMode === "playlist") {
+      nextIndex = 0;
+    }
+
+    if (nextIndex === undefined) {
+      setIsPlaying(false);
+      return;
+    }
+
+    setCurrentTrackIndex(nextIndex);
+    setIsPlaying(true);
   };
 
   const handlePrevious = () => {
@@ -96,7 +141,36 @@ export function MusicPlayer() {
   };
 
   const handleToggleShuffle = () => {
-    setIsShuffle((previous) => !previous);
+    if (isShuffle) {
+      shuffledTrackIndexes.current = [];
+      setIsShuffle(false);
+      return;
+    }
+
+    shuffledTrackIndexes.current = getShuffledTrackIndexes(currentTrackIndex);
+    setIsShuffle(true);
+  };
+
+  const handleToggleRepeat = () => {
+    setRepeatMode((mode) =>
+      mode === "off" ? "playlist" : mode === "playlist" ? "track" : "off",
+    );
+  };
+
+  const handleTogglePlayer = () => {
+    if (isOpen) {
+      setIsOpen(false);
+      return;
+    }
+
+    setIsOpen(true);
+    if (hasAutoPlayedOnFirstOpen.current) return;
+
+    hasAutoPlayedOnFirstOpen.current = true;
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.ended) audio.currentTime = 0;
+    if (audio.paused) audio.play().catch(() => setIsPlaying(false));
   };
 
   const handleSeek = (time: number) => {
@@ -124,7 +198,7 @@ export function MusicPlayer() {
               track={track}
               isPlaying={isPlaying}
               isShuffle={isShuffle}
-              isRepeat={isRepeat}
+              repeatMode={repeatMode}
               currentTime={currentTime}
               duration={duration}
               volume={volume}
@@ -134,14 +208,15 @@ export function MusicPlayer() {
               onSeek={handleSeek}
               onVolumeChange={handleVolumeChange}
               onToggleShuffle={handleToggleShuffle}
-              onToggleRepeat={() => setIsRepeat((previous) => !previous)}
+              onToggleRepeat={handleToggleRepeat}
               onClose={() => setIsOpen(false)}
             />
           )}
         </AnimatePresence>
         <MusicPlayerTrigger
           expanded={isOpen}
-          onClick={() => setIsOpen((previous) => !previous)}
+          isPlaying={isPlaying}
+          onClick={handleTogglePlayer}
         />
       </div>
 
@@ -149,20 +224,30 @@ export function MusicPlayer() {
         ref={audioRef}
         src={track.src}
         preload="metadata"
-        loop={isRepeat}
+        loop={repeatMode === "track"}
         aria-hidden="true"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onTimeUpdate={(event) =>
-          setCurrentTime(event.currentTarget.currentTime)
-        }
+        onTimeUpdate={(event) => {
+          const audio = event.currentTarget;
+          setCurrentTime(audio.currentTime);
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            setDuration(audio.duration);
+          }
+        }}
         onLoadedMetadata={(event) => {
           const loadedDuration = event.currentTarget.duration;
-          setDuration(Number.isFinite(loadedDuration) ? loadedDuration : 0);
+          if (Number.isFinite(loadedDuration) && loadedDuration > 0) {
+            setDuration(loadedDuration);
+          }
         }}
-        onEnded={() => {
-          if (!isRepeat) handleNext();
+        onDurationChange={(event) => {
+          const changedDuration = event.currentTarget.duration;
+          if (Number.isFinite(changedDuration) && changedDuration > 0) {
+            setDuration(changedDuration);
+          }
         }}
+        onEnded={handleTrackEnded}
         onError={() => setIsPlaying(false)}
         className="hidden"
       />
