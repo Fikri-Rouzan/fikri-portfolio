@@ -42,6 +42,20 @@
       "dark": "Mode gelap",
       "light": "Mode terang"
     },
+    "music": {
+      "player": "Pemutar musik",
+      "togglePlayer": "Buka atau tutup pemutar musik",
+      "nowPlaying": "Sedang diputar",
+      "close": "Tutup pemutar",
+      "progress": "Progres lagu",
+      "previous": "Lagu sebelumnya",
+      "next": "Lagu berikutnya",
+      "play": "Putar",
+      "pause": "Jeda",
+      "shuffle": "Acak lagu",
+      "repeat": "Ulangi lagu",
+      "volume": "Volume"
+    },
     "language": {
       "select": "Pilih bahasa",
       "english": "Bahasa Inggris",

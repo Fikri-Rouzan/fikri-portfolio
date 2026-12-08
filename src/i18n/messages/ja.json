@@ -42,6 +42,20 @@
       "dark": "ダークモード",
       "light": "ライトモード"
     },
+    "music": {
+      "player": "音楽プレーヤー",
+      "togglePlayer": "音楽プレーヤーを開閉",
+      "nowPlaying": "再生中",
+      "close": "プレーヤーを閉じる",
+      "progress": "再生位置",
+      "previous": "前の曲",
+      "next": "次の曲",
+      "play": "再生",
+      "pause": "一時停止",
+      "shuffle": "シャッフル",
+      "repeat": "曲をリピート",
+      "volume": "音量"
+    },
     "language": {
       "select": "言語を選択",
       "english": "英語",

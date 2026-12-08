@@ -42,6 +42,20 @@
       "dark": "Dark mode",
       "light": "Light mode"
     },
+    "music": {
+      "player": "Music player",
+      "togglePlayer": "Toggle music player",
+      "nowPlaying": "Now playing",
+      "close": "Close player",
+      "progress": "Track progress",
+      "previous": "Previous track",
+      "next": "Next track",
+      "play": "Play",
+      "pause": "Pause",
+      "shuffle": "Shuffle",
+      "repeat": "Repeat track",
+      "volume": "Volume"
+    },
     "language": {
       "select": "Select language",
       "english": "English",

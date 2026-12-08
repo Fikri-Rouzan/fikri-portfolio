@@ -104,7 +104,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--ring);
+        outline: 2px solid var(--main);
         outline-offset: 2px;
     }
 
@@ -161,9 +161,84 @@
     animation-play-state: paused;
 }
 
+/* Music equalizer */
+.music-equalizer {
+    display: inline-flex;
+    width: 0.875rem;
+    height: 1rem;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.music-equalizer-bar {
+    width: 3px;
+    height: 5px;
+    border-radius: 1px;
+    background: white;
+    transform-origin: bottom;
+}
+
+.music-equalizer[data-playing="true"] .music-equalizer-bar {
+    animation: music-equalizer 0.9s ease-in-out infinite alternate;
+}
+
+.music-equalizer[data-playing="true"] .music-equalizer-bar:nth-child(2) {
+    animation-delay: 0.12s;
+    animation-duration: 0.75s;
+}
+
+.music-equalizer[data-playing="true"] .music-equalizer-bar:nth-child(3) {
+    animation-delay: 0.2s;
+    animation-duration: 1.1s;
+}
+
+.music-equalizer[data-playing="true"] .music-equalizer-bar:nth-child(4) {
+    animation-delay: 0.08s;
+    animation-duration: 0.85s;
+}
+
+@keyframes music-equalizer {
+    from {
+        transform: scaleY(0.5);
+    }
+    to {
+        transform: scaleY(2.2);
+    }
+}
+
+.music-range {
+    appearance: none;
+    height: 0.35rem;
+    border-radius: 9999px;
+    cursor: pointer;
+}
+
+.music-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid var(--border);
+    border-radius: 9999px;
+    background: var(--main);
+    box-shadow: 1px 1px 0 var(--border);
+}
+
+.music-range::-moz-range-thumb {
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid var(--border);
+    border-radius: 9999px;
+    background: var(--main);
+    box-shadow: 1px 1px 0 var(--border);
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .animate-marquee,
-    .animate-marquee-reverse {
+    .animate-marquee-reverse,
+    .music-equalizer-bar {
         animation: none;
     }
 }

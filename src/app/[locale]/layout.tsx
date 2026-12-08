@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Space_Grotesk, Space_Mono, M_PLUS_Rounded_1c } from "next/font/google";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@wrksz/themes/next";
@@ -14,6 +15,7 @@ import { MotionProvider } from "@/components/motion/motion-provider";
 import { SoundProvider } from "@/components/sound/sound-provider";
 import { ClickParticles } from "@/components/click-particles";
 import { Navbar } from "@/components/navbar/navbar";
+import { MusicPlayer } from "@/components/music/music-player";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import "../globals.css";
@@ -171,6 +173,9 @@ export default async function RootLayout({
                 {children}
               </main>
               <Navbar />
+              <Suspense fallback={null}>
+                <MusicPlayer />
+              </Suspense>
               <Footer />
             </MotionProvider>
           </NextIntlClientProvider>
